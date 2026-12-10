@@ -1,0 +1,93 @@
+// Armes entières (partie intérieure comprise), pour les fiches et les véhicules ouverts.
+// Cotes en cm : x depuis la bouche vers l'arrière, y vers le haut depuis l'axe du tube, z vers le côté.
+// ['t', x0, x1, rayon, y, z, matière]   tube dans l'axe
+// ['s', [x,y,z], [x,y,z], rayon, matière] tube quelconque
+// ['p', [[x,y]…], demi-largeur, z, matière] profil convexe extrudé
+const t = (x0, x1, r, y = 0, z = 0, m = 'steel') => ['t', x0, x1, r, y, z, m];
+const s = (a, b, r, m = 'steel') => ['s', a, b, r, m];
+const p = (pts, w, z = 0, m = 'steel') => ['p', pts, w, z, m];
+const box = (x0, x1, y0, y1, w, z = 0, m = 'steel') => p([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], w, z, m);
+const fins = (from, count, step, r) => Array.from({ length: count }, (_, i) => t(from + i * step, from + i * step + step * .45, r));
+
+// Poignée-pistolet et pontet, sous le boîtier à l'abscisse x
+const grip = (x, y = -6, k = 1) => [
+  p([[x, y], [x + 5 * k, y], [x + 8 * k, y - 11 * k], [x + 3.5 * k, y - 12 * k]], 1.6 * k, 0, 'wood'),
+  s([x - 5 * k, y, 0], [x - 3 * k, y - 4 * k, 0], .5 * k, 'dark'), s([x - 3 * k, y - 4 * k, 0], [x + 2 * k, y - 4 * k, 0], .5 * k, 'dark')];
+// Doubles poignées à l'arrière des mitrailleuses de type Maxim
+const spades = x => [box(x, x + 3, -6, 5, 3.5, 0, 'dark'),
+  ...[-4, 4].flatMap(z => [s([x + 2, 3, z], [x + 7, 3, z], .8, 'dark'), s([x + 7, -4, z], [x + 7, 7, z], 1.5, 'wood')])];
+// Bande de cartouches qui entre par le côté droit et pend
+const belt = (x, z = 5) => [s([x, 1, -z], [x, 1, z], 1, 'brass'), s([x, 1, -z], [x, -9, -z - 4], 1.8, 'brass'), s([x, -9, -z - 4], [x, -24, -z - 5], 1.8, 'brass'),
+  box(x - 5, x + 6, -34, -23, 6, -z - 6, 'wood')];
+// Bande rigide Hotchkiss qui traverse le boîtier
+const strip = x => [box(x, x + 5, .4, 1.6, 16, 3, 'brass'), box(x + 1, x + 4, 1.6, 2.8, 9, -9, 'brass')];
+
+// Canon à culasse : tube en deux diamètres, bloc de culasse et frein de recul sous le tube
+const gun = (len, r, from, wedge = len * .14) => [
+  t(0, 3, r * 1.15), t(3, len * .55, r), t(len * .55, from, r * 1.35),
+  box(from, from + wedge, -r * 2, r * 2, r * 1.8), box(from + wedge * .35, from + wedge * .65, -r * 2.5, r * 2.5, r * 1.2, 0, 'dark'),
+  s([from + wedge * .5, r * 2, -r * 1.8], [from + wedge * .85, r * 3, -r * 2.2], r * .22, 'dark')];
+const recoil = (x0, x1, r, y, z = 0) => [t(x0, x1, r, y, z, 'dark'), t(x0 - r, x0, r * .6, y, z), box(x1 - r * 2, x1, y, 0, r * .7, z, 'dark')];
+// Crosse d'épaule d'un petit canon pointé à la main
+const shoulder = (x, k = 1) => [s([x, -2 * k, -4 * k], [x + 24 * k, -4 * k, -4 * k], 1.4 * k), p([[x + 23 * k, 2 * k], [x + 28 * k, 3 * k], [x + 28 * k, -13 * k], [x + 23 * k, -9 * k]], 3 * k, -4 * k, 'wood')];
+const trunnions = (x, y, w, r) => s([x, y, -w], [x, y, w], r, 'dark');
+// Volant de pointage, sur le côté
+const wheel = (x, y, z, r) => [...Array.from({ length: 12 }, (_, i) => {
+  const at = n => [x + r * Math.cos(n * Math.PI / 6), y + r * Math.sin(n * Math.PI / 6), z];
+  return s(at(i), at(i + 1), r * .12, 'dark');
+}), s([x - r, y, z], [x + r, y, z], r * .08, 'dark'), s([x, y - r, z], [x, y + r, z], r * .08, 'dark')];
+
+export const ARMS3D = {
+  // --- Mitrailleuses à refroidissement par eau ---
+  vickers: [t(0, 3, 2.2), t(3, 7, 3.4), t(7, 68, 5), t(10, 12, 5.5, 0, 0, 'dark'), t(63, 68, 5.5, 0, 0, 'dark'),
+    box(68, 104, -6, 6, 3.8), box(70, 90, 6, 8, 2.5, 0, 'dark'), s([40, 5, 0], [40, 9, 0], 1.2, 'dark'),
+    s([88, -3, 4.8], [100, 3, 4.8], 1, 'dark'), s([100, 3, 4.8], [103, -2, 4.8], 1.4), ...spades(104), ...belt(76)],
+  maxim1910: [t(0, 9, 1.6), t(9, 11, 3.2), t(11, 62, 5.2), t(14, 16, 5.8, 0, 0, 'dark'), t(57, 62, 5.8, 0, 0, 'dark'), s([36, 5, 0], [36, 8.5, 0], 3, 'dark'),
+    box(62, 98, -7, 6, 4), box(66, 86, 6, 8, 3, 0, 'dark'), s([82, -2, 5], [93, 3, 5], 1, 'dark'), ...spades(98), ...belt(70)],
+  mg08: [t(0, 5, 1.2), t(5, 9, 3.5, 0, 0, 'dark'), t(9, 70, 5.4), t(30, 33, 5.9, 0, 0, 'dark'), t(66, 72, 6, 0, 0, 'dark'), s([12, 5, 0], [12, 10, 0], .7, 'dark'),
+    p([[72, 6], [86, 6], [112, 3], [112, -6], [72, -6]], 4), box(86, 112, -15, -6, 4.2, 0, 'dark'),
+    s([68, -6, 0], [73, -14, 0], 1, 'dark'), s([74, 8, 0], [74, 11, 0], 1, 'dark'), ...spades(112), ...belt(78)],
+  revelli: [t(0, 11, 1.2), t(11, 62, 4.4), t(11, 14, 4.9, 0, 0, 'dark'), t(58, 62, 4.9, 0, 0, 'dark'), s([55, -4, 0], [55, -9, 0], 1.2, 'dark'),
+    box(62, 100, -6, 6, 3.6), box(80, 92, 6, 9, 2.5, 0, 'dark'), s([92, 7, 0], [101, 7, 0], 1.1),
+    box(68, 79, -5, 9, 5.5, 9, 'dark'), box(69, 78, -3, 7, .6, 15, 'brass'), ...spades(100)],
+  mg0815: [t(0, 5, 1.2), t(5, 9, 3.2, 0, 0, 'dark'), t(9, 80, 4.6), t(12, 15, 5.1, 0, 0, 'dark'), t(76, 80, 5.1, 0, 0, 'dark'),
+    p([[80, 5], [104, 5], [112, 2], [112, -5], [80, -5]], 3.6), box(84, 100, 5, 7, 2.2, 0, 'dark'), s([82, 7, 0], [82, 10, 0], .8, 'dark'), ...grip(102, -5),
+    p([[112, 1], [122, -1], [122, -6], [112, -5]], 2, 0, 'wood'), p([[122, -1], [142, 1], [142, -14], [122, -6]], 2.4, 0, 'wood'),
+    ...[-1, 1].map(k => s([24, -4, k * 3], [30, -24, k * 12], 1, 'dark')), ...belt(90)],
+  kspm14: [t(0, 5, 2.6, 0, 0, 'dark'), t(5, 12, 1.4), t(12, 56, 4.8), t(14, 17, 5.3, 0, 0, 'dark'), t(52, 56, 5.3, 0, 0, 'dark'), s([30, 4, 0], [30, 8, 0], 1.4, 'dark'),
+    p([[56, 6], [82, 8], [92, 4], [92, -7], [56, -6]], 4.2), box(62, 76, 7, 11, 3, 0, 'dark'), ...spades(92), ...belt(66)],
+  // --- Mitrailleuses à refroidissement par air ---
+  lewis: [t(0, 5, 3.5, 0, 0, 'dark'), t(5, 62, 5.4), t(10, 13, 5.9, 0, 0, 'dark'), t(60, 66, 4.5, 0, 0, 'dark'),
+    box(66, 98, -5, 4.5, 3.2), s([76, 4.5, 0], [76, 7, 0], 4, 'dark'), s([76, 6.5, 0], [76, 11, 0], 11, 'dark'), s([76, 11, 0], [76, 14, 0], 2),
+    s([84, -6, -2], [84, -6, 2], 3.5), ...grip(90, -5),
+    p([[98, 2.5], [108, 0], [108, -6], [98, -4.5]], 2.2, 0, 'wood'), p([[108, 0], [128, 2.5], [128, -13], [108, -6]], 2.6, 0, 'wood'), box(128, 129.5, -13, 2.5, 2.8, 0, 'dark')],
+  hotchkiss8: [t(0, 3, 2.2), t(3, 45, 1.5), s([22, 0, 0], [22, 5, 0], .8, 'dark'), t(30, 40, 2.4), ...fins(44, 5, 3.8, 4.8), t(44, 63, 2),
+    t(14, 22, 2, -5.5, 0, 'dark'), t(22, 62, 1.4, -5.5), box(36, 40, -5.5, 0, 1.5),
+    p([[63, 5.5], [90, 5.5], [100, -1], [100, -7], [63, -6]], 4), box(68, 84, 5.5, 8, 2, 0, 'dark'), ...grip(89, -6.5, 1.15),
+    s([100, -3, 0], [114, -3, 0], 1.6, 'dark'), p([[113, -2], [120, 6], [123, 6], [118, -4]], 2.6, 0, 'dark'), p([[113, -2], [118, -4], [122, -13], [119, -13]], 2.6, 0, 'dark'), ...strip(72)],
+  hotchkiss303: [t(0, 3, 2), t(3, 40, 1.3), s([4, 0, 0], [4, 4.5, 0], .7, 'dark'), ...fins(41, 9, 2.4, 3.2), t(41, 63, 1.8),
+    t(12, 18, 1.8, -4.5, 0, 'dark'), t(18, 63, 1.2, -4.5), box(33, 37, -4.5, 0, 1.3),
+    box(63, 95, -6, 4, 3.2), box(66, 82, 4, 6.5, 1.8, 0, 'dark'), t(95, 101, 2.2, -1, 0, 'dark'), s([90, -1, -3], [90, -1, -7], 1, 'dark'), ...grip(86, -6, 1.15), ...strip(70)],
+  // Canon automatique de type Maxim, très agrandi
+  pompom: [t(0, 12, 3.4), t(12, 20, 6.5, 0, 0, 'dark'), t(20, 158, 9), t(24, 29, 9.8, 0, 0, 'dark'), t(150, 158, 9.8, 0, 0, 'dark'), s([95, 8, 0], [95, 13, 0], 2.5, 'dark'),
+    box(158, 228, -14, 12, 9), box(164, 202, 12, 16, 7, 0, 'dark'), s([190, -6, 11], [218, 6, 11], 2, 'dark'), s([218, 6, 11], [224, -4, 11], 2.8),
+    trunnions(165, -6, 16, 4.5), box(228, 232, -10, 8, 8, 0, 'dark'), ...[-9, 9].flatMap(z => [s([231, 4, z], [244, 4, z], 1.6, 'dark'), s([244, -8, z], [244, 10, z], 3, 'wood')]),
+    s([172, 1, -12], [172, 1, 12], 2.4, 'brass'), s([172, 1, -12], [172, -22, -20], 4, 'brass'), s([172, -22, -20], [172, -50, -22], 4, 'brass'), box(160, 186, -72, -48, 13, -23, 'wood')],
+  // --- Petits canons pointés à l'épaule ---
+  sa18: [...gun(78, 2.8, 58, 20), t(30, 58, 4.6), s([22, 6, -6], [76, 7.5, -6], 1.6, 'dark'), trunnions(52, 0, 9, 2.2), ...grip(68, -6, 1.1), ...shoulder(74)],
+  vt37: [...gun(160, 3, 128, 26), t(96, 128, 5), trunnions(112, 0, 11, 2.6), s([80, 8, -7], [140, 9, -7], 1.8, 'dark'), ...grip(140, -6, 1.2), ...shoulder(152, 1.2)],
+  sixLong: [...gun(260, 4.2, 220, 36), ...recoil(150, 225, 3.2, -11), trunnions(190, 0, 16, 4), ...grip(238, -9, 1.5), ...shoulder(252, 1.6)],
+  sixShort: [...gun(160, 4.6, 120, 36), ...recoil(66, 128, 3.6, -12), trunnions(100, 0, 16, 4), s([70, 11, -8], [130, 12, -8], 2, 'dark'), ...grip(138, -10, 1.5), ...shoulder(150, 1.6)],
+  nordenfelt57: [...gun(175, 4.6, 135, 36), ...recoil(80, 143, 3, -11, -5), ...recoil(80, 143, 3, -11, 5), trunnions(115, 0, 17, 4), ...grip(153, -10, 1.5), ...shoulder(166, 1.6)],
+  // --- Canons de campagne et de position ---
+  kw77: [...gun(210, 6.5, 170, 34), t(120, 170, 8.5), ...recoil(80, 178, 4.5, -15), trunnions(145, 0, 22, 5), p([[118, -20], [170, -20], [160, -46], [132, -46]], 7, 0, 'dark'), ...wheel(176, -16, 20, 11)],
+  tsar76: [...gun(125, 7, 92, 30), ...recoil(35, 98, 4.2, -16), trunnions(76, 0, 22, 5), ...wheel(104, -13, 19, 10)],
+  bs75: [...gun(105, 7.5, 76, 28), ...recoil(30, 82, 4.5, -17), trunnions(62, 0, 24, 5), ...wheel(88, -14, 20, 10)],
+  tr75: [...gun(190, 6, 150, 38), ...recoil(60, 160, 5, -15), trunnions(122, 0, 22, 5), ...wheel(158, -14, 20, 12)],
+  c65: [...gun(130, 5.5, 102, 28), box(56, 108, -13, -6, 7, 0, 'dark'), ...recoil(40, 104, 3.6, -15), trunnions(86, -4, 20, 4.5), ...wheel(108, -14, 17, 10)],
+  c75: [...gun(290, 6, 255, 34), t(150, 255, 8), box(78, 280, -19, -8, 7), t(70, 78, 5.5, -13.5, 0, 'dark'), box(150, 160, -9, 0, 5, 0, 'dark'), box(236, 246, -9, 0, 5, 0, 'dark'),
+    trunnions(205, -15, 24, 5), p([[185, -19], [235, -19], [225, -33], [200, -33]], 3, 0, 'dark'), ...wheel(238, -24, 22, 14), s([215, 4, -12], [262, 10, -12], 2.4, 'dark')],
+  gpf194: [t(0, 12, 16), t(12, 300, 13), t(300, 460, 18), t(460, 600, 24), box(600, 660, -30, 30, 28), t(660, 676, 21, 0, 0, 'dark'), s([668, 0, -21], [668, 0, -40], 4, 'dark'),
+    box(300, 610, -50, -24, 28, 0, 'dark'), ...recoil(250, 585, 10, -40, -17), ...recoil(250, 585, 10, -40, 17), t(300, 585, 11, -62),
+    trunnions(515, -30, 52, 13), p([[455, -50], [565, -50], [545, -92], [488, -92]], 6, 0, 'dark'), ...wheel(600, -48, 44, 30)]
+};

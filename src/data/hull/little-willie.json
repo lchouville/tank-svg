@@ -1,0 +1,67 @@
+{
+    "info":{
+        "name":"Tritton Machine",
+        "surname":"Little Willie",
+        "country":"United Kingdom",
+        "date":"1915/07",
+        "type":"Prototype",
+        "crew":"6",
+
+        "manufacturer":"Fosters of Lincoln",
+        "built":"1",
+        "period":["1915/08","1915/09"],
+        "service": "jamais en service", "users": "aucun (prototype)",
+
+        "width":"2.87",
+        "height":"2.51",
+        "length":"8.08 (5.87 sans les roues arrière)",
+        "mass":"16.5",
+        "armour":"tôle de chaudière (10 mm prévus)",
+        "speed":"3.2",
+
+        "engine":"Foster-Daimler Knight sleeve valve petrol, 105 ch",
+        "transmission":"Two-speed forwards, one reverse final drive by Renolds chains",
+        "suspension":"Unsprung"
+    },
+    "panels":{
+        "left":[
+            {
+                "type":"flat",
+                "fixation":"riveted",
+                "dots":[
+                    {
+                        "x":"0",
+                        "y":"1.255",
+                        "z":"8.87"
+                    },
+                    {
+                        "x":"0",
+                        "y":"1.655",
+                        "z":"8.47"
+                    },
+                    {
+                        "x":"0",
+                        "y":"0.855",
+                        "z":"8.47"
+                    }
+                ]
+            }
+            
+        ],
+        "right":[
+
+        ],
+        "top":[
+
+        ],
+        "bottom":[
+
+        ],
+        "front":[
+
+        ],
+        "back":[
+
+        ]
+    }
+}

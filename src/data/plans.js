@@ -1,0 +1,11 @@
+// Versions dont le modèle 3D a été dessiné d'après un plan. Les variantes déduites d'un autre
+// véhicule (Mark I à III, V*, tourelle Girod…) ou tracées d'après les seules cotes n'y sont pas.
+export const MODELLED = new Set(['willie', 'tsar', 'mk4-male', 'mk4-femelle', 'mark5-male', 'mark5-femelle', 'mk8',
+  'ftR', 'ftOm', 'ftOc', 'ft75', 'ftTSF', 'a7', 'a7F', 'a7M', 'sc1', 'sc2', 'f21', 'f30', 'kw', 'lk2', 'sch', 'fi2', 'whip']);
+// Versions pour lesquelles un document d'époque est réuni (plans/historique).
+export const HISTORIC_PLAN = new Set(['a7']);
+
+export const planTags = id => [
+  MODELLED.has(id) ? ['Modélisé avec plan', 'plan-full'] : ['Sans plan', 'plan-missing'],
+  ...(HISTORIC_PLAN.has(id) ? [['Plan historique', 'plan-historic']] : [])
+];

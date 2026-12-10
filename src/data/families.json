@@ -1,0 +1,220 @@
+{
+  "willie": {
+    "history": [
+      "En juillet 1915, le Landship Committee commande à William Tritton, de la firme Foster de Lincoln, un engin capable de franchir une tranchée de 2,4 m. La construction commence le 11 août, et la « Number 1 Lincoln Machine » fait son premier essai le 9 septembre dans la cour de l’usine.",
+      "Ses chenilles posant problème, Tritton en dessine un nouveau modèle en tôle emboutie, repris ensuite sur la plupart des chars britanniques. La machine ainsi modifiée, rebaptisée Little Willie, est essayée à Lincoln vers décembre 1915, tandis que le prototype « Mother » prend la relève.",
+      "Little Willie n’a jamais combattu. Premier prototype de char achevé, il est aujourd’hui exposé au Tank Museum de Bovington."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Little Willie",
+        "https://en.wikipedia.org/wiki/Little_Willie"
+      ],
+      [
+        "The Tank Museum : Little Willie (David Fletcher)",
+        "https://tankmuseum.org/little-willie/"
+      ]
+    ]
+  },
+  "mk4": {
+    "history": [
+      "Conçu en 1915 par William Tritton et Walter Wilson à partir des essais de Little Willie, le Mark I adopte une forme en losange et des armes en sponsons pour franchir les tranchées. Il devient le premier char engagé au combat, le 15 septembre 1916, à Flers-Courcelette.",
+      "Les versions « mâles » portent des canons, les « femelles » des mitrailleuses. Après les Mark II et III, surtout destinés à l’instruction, le Mark IV devient le plus produit, avec 1 220 exemplaires ; environ 460 chars sont engagés à Cambrai en novembre 1917.",
+      "Le Mark V arrive au milieu de 1918, puis le V* à caisse allongée. Le Mark VIII « Liberty », projet commun anglo-américain, arrive trop tard pour la guerre."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : British heavy tanks of World War I",
+        "https://en.wikipedia.org/wiki/British_heavy_tanks_of_World_War_I"
+      ],
+      [
+        "Wikipédia (en) : Mark IV tank",
+        "https://en.wikipedia.org/wiki/Mark_IV_tank"
+      ],
+      [
+        "Wikipédia (en) : Mark V tank",
+        "https://en.wikipedia.org/wiki/Mark_V_tank"
+      ],
+      [
+        "Wikipédia (en) : Mark VIII tank",
+        "https://en.wikipedia.org/wiki/Mark_VIII_tank"
+      ]
+    ]
+  },
+  "ftOc": {
+    "history": [
+      "Dessiné en 1916 par Louis Renault et Rodolphe Ernst-Metzmaier, avec l’appui du colonel Estienne, le FT est le premier char de série à porter son armement principal dans une tourelle entièrement pivotante. Le prototype est présenté en mars 1917.",
+      "Produit par Renault, Berliet, SOMUA et Delaunay-Belleville, il combat pour la première fois le 31 mai 1918, lors de la troisième bataille de l’Aisne.",
+      "Largement exporté après la guerre, copié aux États-Unis (M1917) et en Italie (Fiat 3000), il sert encore dans l’armée française au début de la Seconde Guerre mondiale."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Renault FT",
+        "https://en.wikipedia.org/wiki/Renault_FT"
+      ],
+      [
+        "Wikipédia (fr) : Char Renault FT",
+        "https://fr.wikipedia.org/wiki/Char_Renault_FT"
+      ]
+    ]
+  },
+  "a7": {
+    "history": [
+      "Après l’apparition des chars britanniques en 1916, le ministère de la Guerre allemand crée un comité dont le service, Abteilung 7, donne son nom à l’engin. La conception est confiée à Joseph Vollmer, avec un train de roulement inspiré du tracteur américain Holt.",
+      "Seuls 20 A7V blindés sont construits. Ils combattent pour la première fois le 21 mars 1918, et participent le 24 avril, à Villers-Bretonneux, au premier combat entre chars.",
+      "Le n° 506 « Mephisto », capturé par des Australiens, est le seul A7V d’origine conservé. Le châssis sert aussi à des transporteurs non blindés et au prototype A7V-U, abandonné en septembre 1918 car trop lourd."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : A7V",
+        "https://en.wikipedia.org/wiki/A7V"
+      ],
+      [
+        "Wikipédia (de) : A7V",
+        "https://de.wikipedia.org/wiki/A7V"
+      ],
+      [
+        "Wikipédia (de) : A7V-U",
+        "https://de.wikipedia.org/wiki/A7V-U"
+      ]
+    ]
+  },
+  "whip": {
+    "history": [
+      "En octobre 1916, William Tritton propose un char plus rapide et moins coûteux, à deux moteurs, pour exploiter les percées. Le prototype est prêt en février 1917 et les premiers exemplaires de série sortent en octobre.",
+      "Le Whippet est engagé en mars 1918 pendant l’offensive allemande, puis à Amiens le 8 août, où le char « Musical Box » opère neuf heures derrière les lignes.",
+      "Après la guerre, il sert en Irlande et en Russie. Cinq exemplaires subsistent."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Medium Mark A Whippet",
+        "https://en.wikipedia.org/wiki/Medium_Mark_A_Whippet"
+      ]
+    ]
+  },
+  "medB": {
+    "history": [
+      "Écarté de la conception du Whippet, Walter Wilson dessine son propre char moyen, sans doute à partir de juillet 1917 : une petite caisse en losange, une superstructure fixe et un moteur dans un compartiment séparé. Le prototype est terminé en septembre 1918.",
+      "Jugé inférieur au Medium C, notamment à cause d’un moteur difficile d’accès, il est abandonné à la fin de la guerre après 102 exemplaires."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Medium Mark B",
+        "https://en.wikipedia.org/wiki/Medium_Mark_B"
+      ]
+    ]
+  },
+  "sch": {
+    "history": [
+      "Développé à partir de 1915 par l’ingénieur Eugène Brillié sur la base du tracteur Holt, le Schneider CA1 est commandé à 400 exemplaires en février 1916.",
+      "Son premier engagement, le 16 avril 1917, est largement un échec avec de lourdes pertes. En 1918, il contribue à arrêter l’offensive allemande puis à percer le front.",
+      "Après la guerre, beaucoup deviennent des véhicules de service ; l’Espagne en utilise au Maroc."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Schneider CA1",
+        "https://en.wikipedia.org/wiki/Schneider_CA1"
+      ]
+    ]
+  },
+  "sc1": {
+    "history": [
+      "Concurrent du Schneider, le Saint-Chamond est commandé à 400 exemplaires en avril 1916. Il reçoit un canon de 75 mm et une transmission essence-électrique, au prix d’une caisse très longue sur des chenilles courtes.",
+      "Lourd et peu à l’aise pour franchir les tranchées, il combat à partir du 5 mai 1917 et sert surtout de canon d’assaut en 1918. Le toit passe à deux pentes à partir du 151e exemplaire."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Saint-Chamond (tank)",
+        "https://en.wikipedia.org/wiki/Saint-Chamond_(tank)"
+      ]
+    ]
+  },
+  "scA": {
+    "history": [
+      "Conçu en 1918 par le colonel Rimailho, cet automoteur associe un canon de 194 mm, dérivé du 155 GPF, à un affût chenillé. Un second véhicule porte les munitions et le groupe électrogène qui alimente les moteurs des deux engins.",
+      "Produit à partir de 1918, il reste en service entre les deux guerres ; des exemplaires sont capturés et réutilisés par l’Allemagne pendant la Seconde Guerre mondiale."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Canon de 194 GPF",
+        "https://en.wikipedia.org/wiki/Canon_de_194_GPF"
+      ],
+      [
+        "Wikipédia (fr) : Canon de 194 GPF",
+        "https://fr.wikipedia.org/wiki/Canon_de_194_GPF"
+      ]
+    ]
+  },
+  "lk2": {
+    "history": [
+      "Char léger dessiné par Joseph Vollmer à la suite du LK I. Deux prototypes existent en juin 1918, et la commande de 580 exemplaires n’est jamais réalisée.",
+      "Après la guerre, la Suède achète discrètement les pièces de dix engins et les assemble sous le nom de Stridsvagn m/21."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : LK II",
+        "https://en.wikipedia.org/wiki/LK_II"
+      ]
+    ]
+  },
+  "kw": {
+    "history": [
+      "Commandé en juin 1917 comme char de rupture super-lourd, le K-Wagen devait être démonté en quatre parties pour voyager par train.",
+      "Les prototypes restent inachevés à l’armistice, faute de matériaux, puis sont détruits sous contrôle allié."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : K-Wagen",
+        "https://en.wikipedia.org/wiki/K-Wagen"
+      ]
+    ]
+  },
+  "obs": {
+    "history": [
+      "À la fin de la guerre, les Allemands cherchent un char d’assaut plus léger et plus rapide. Le projet de W. A. Th. Müller est retenu au milieu de 1918.",
+      "Deux prototypes sont commandés en octobre 1918 mais aucun n’est terminé ; seules des maquettes en bois ont été présentées."
+    ],
+    "sources": [
+      [
+        "Wikipédia (de) : Sturmpanzerwagen Oberschlesien",
+        "https://de.wikipedia.org/wiki/Sturmpanzerwagen_Oberschlesien"
+      ]
+    ]
+  },
+  "fi2": {
+    "history": [
+      "Après l’achat d’un char français Schneider pour évaluation, Fiat développe un engin d’environ 40 tonnes armé d’un canon de 65 mm. L’armée italienne lui préfère finalement le Renault FT.",
+      "Un exemplaire est envoyé en Libye en 1919, où il se révèle trop lent. Des volontaires en ont construit une réplique roulante."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Fiat 2000",
+        "https://en.wikipedia.org/wiki/Fiat_2000"
+      ]
+    ]
+  },
+  "f21": {
+    "history": [
+      "Dérivé du Renault FT, le Fiat 3000 est le premier char italien produit en série. La commande de 1 400 exemplaires est annulée à la fin de la guerre et 100 modèles 21 sont livrés.",
+      "Le modèle 30, armé d’un canon de 37 mm, est adopté en 1930. Le type combat en Libye, en Éthiopie, en Albanie et reste en service jusqu’au débarquement en Sicile."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Fiat 3000",
+        "https://en.wikipedia.org/wiki/Fiat_3000"
+      ]
+    ]
+  },
+  "tsar": {
+    "history": [
+      "Imaginé à partir de 1914 par Nikolaï Lebedenko, avec Joukovski, Stetchkine et Mikouline, cet engin sans chenilles roule sur deux roues avant d’environ 9 m et un petit rouleau arrière.",
+      "Aux essais d’août 1915, le rouleau arrière s’embourbe. Le projet est annulé en septembre et l’épave est ferraillée en 1923."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Tsar Tank",
+        "https://en.wikipedia.org/wiki/Tsar_Tank"
+      ]
+    ]
+  }
+}
