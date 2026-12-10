@@ -216,5 +216,35 @@
         "https://en.wikipedia.org/wiki/Tsar_Tank"
       ]
     ]
+  },
+  "m17m": {
+    "history": [
+      "Entrés en guerre sans aucun char, les États-Unis décident de construire le Renault FT sous licence sous le nom de M1917. Les cotes métriques et une organisation défaillante retardent tout : la production ne démarre qu’à l’automne 1918, et les deux premiers exemplaires arrivent en France après l’armistice.",
+      "Van Dorn, Maxwell et C.L. Best en achèvent 950 après la guerre : 526 à mitrailleuse, 374 à canon de 37 mm et 50 radio. Le M1917A1 reçoit ensuite une caisse allongée et un moteur Franklin plus puissant.",
+      "Le M1917 ne combat jamais. Il sert au maintien de l’ordre aux États-Unis et avec les Marines en Chine, puis le Canada en rachète 250 en 1940, au prix de la ferraille, pour instruire ses équipages."
+    ],
+    "sources": [
+      [
+        "Wikipedia – M1917 light tank",
+        "https://en.wikipedia.org/wiki/M1917_light_tank"
+      ]
+    ]
+  },
+  "t18": {
+    "history": [
+      "Premier char de conception soviétique, le T-18 (ou MS-1, « petit char d’accompagnement ») part du Renault FT, dont l’Armée rouge avait déjà tiré une copie, le « Russki Reno ». Il reçoit surtout une suspension à ressorts verticaux. Le prototype T-16, essayé en 1926, précède la version de série.",
+      "Environ 960 exemplaires sortent de 1928 à 1931. Une compagnie combat en 1929 sur le chemin de fer d’Extrême-Orient. Retiré de la première ligne en 1932, le T-18 sert à l’instruction puis dans les régions fortifiées ; certains reçoivent un canon de 45 mm en 1941.",
+      "Le SU-18, étudié à partir de 1929, place un canon de 76,2 mm dans une casemate en pyramide tronquée sur ce châssis. Trop haut, trop étroit et avec trop peu de munitions, il est abandonné."
+    ],
+    "sources": [
+      [
+        "Wikipedia – T-18 tank",
+        "https://en.wikipedia.org/wiki/T-18_tank"
+      ],
+      [
+        "Википедия – Т-18",
+        "https://ru.wikipedia.org/wiki/%D0%A2-18"
+      ]
+    ]
   }
 }

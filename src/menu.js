@@ -4,28 +4,16 @@ import { planTags } from './data/plans.js';
 import { showWeapon } from './weapons.js';
 import { INFO, TYPES, FAMILY, FAMILY_NAMES, ORDER, NATION_WORDS, single, slug, nation, plain } from './data/tanks.js';
 import { WEAPONS } from './data/weapons.js';
-
-const bands = (a, b, c, vertical) => [a, b, c].map((color, i) => vertical
-  ? `<path fill="${color}" d="M${i * 10} 0h10v20h-10z"/>`
-  : `<path fill="${color}" d="M0 ${i * 20 / 3}h30v${20 / 3}h-30z"/>`).join('');
-// Drapeaux d'époque, simplifiés (Empire allemand, Empire russe).
-const FLAGS = {
-  'Royaume-Uni': '<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.5" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/>',
-  'France': bands('#002654', '#fff', '#ce1126', true),
-  'Allemagne': bands('#000', '#fff', '#c8102e'),
-  'Italie': bands('#008c45', '#fff', '#cd212a', true),
-  'Russie': bands('#fff', '#0039a6', '#d52b1e'),
-  'Suède': '<path fill="#006aa7" d="M0 0h30v20H0z"/><path stroke="#fecc00" stroke-width="4" d="M10 0v20M0 10h30"/>'
-};
+import { flagSVG } from './data/flags.js';
 
 const PAGE = 18; // cartes chargées à chaque fois qu'on atteint le bas
 
 const unique = values => [...new Set(values)].sort();
-const period = list => unique(list.map(v => INFO[v.m][1])).filter((y, i, all) => !i || i === all.length - 1).join('–');
+const period = list => unique(list.map(v => INFO[v.m][1]).filter(Boolean)).filter((y, i, all) => !i || i === all.length - 1).join('–');
 const types = list => unique(list.flatMap(v => TYPES[v.m]));
 const chips = list => `<p class="tags">${list.map(t => `<span class="tag">${t}</span>`).join('')}</p>`;
 const plans = v => `<p class="tags">${planTags(slug(v)).map(([text, kind]) => `<span class="tag ${kind}">${text}</span>`).join('')}</p>`;
-const flag = n => `<p><svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[n]}</svg>${n}</p>`;
+const flag = (n, year) => `<p>${flagSVG(n, year)}${n}</p>`;
 
 const KINDS = { canon: 'Canon', mg: 'Mitrailleuse' };
 // Les armes, rangées comme les véhicules : par nation, puis par année.
@@ -34,7 +22,7 @@ const weaponEntries = () => Object.entries(WEAPONS)
   .map(([id, arm]) => {
     const card = document.createElement('li');
     card.innerHTML = `<a href="#armes/${id}"><img class="view" src="img/arme-${id}.svg" alt="" loading="lazy" decoding="async">`
-      + `<h2>${arm.name}</h2>${flag(arm.nation)}<p>${arm.year}</p>${chips([KINDS[arm.kind]])}</a>`;
+      + `<h2>${arm.name}</h2>${flag(arm.nation, arm.year)}<p>${arm.year}</p>${chips([KINDS[arm.kind]])}</a>`;
     const words = plain(`${arm.name} ${arm.calibre} ${KINDS[arm.kind]} ${NATION_WORDS[arm.nation]}`).split(/[^a-z0-9*]+/).filter(Boolean);
     return { card, items: [{ words, nation: arm.nation, year: arm.year, tags: [KINDS[arm.kind]] }] };
   });
@@ -53,7 +41,7 @@ function catalogue(root, matches, entries, [noun, none]) {
     return button;
   });
   form.querySelector('.tags').append(...tags);
-  const years = items.map(i => i.year);
+  const years = items.map(i => i.year).filter(Boolean);
   from.placeholder = from.min = to.min = Math.min(...years);
   to.placeholder = from.max = to.max = Math.max(...years);
   root.querySelector('.cards').append(...entries.map(e => e.card));
@@ -98,7 +86,7 @@ export function initMenu(versions, matches) {
   function card(v, list, href, name, ...lines) {
     const li = document.createElement('li');
     li.innerHTML = `<a href="${href}"><img class="view" src="img/${slug(v)}.svg" alt="" loading="lazy" decoding="async">`
-      + `<h2>${name}</h2>${flag(nation(v.m))}${lines.map(line => `<p>${line}</p>`).join('')}${chips(types(list))}${plans(v)}</a>`;
+      + `<h2>${name}</h2>${flag(nation(v.m), INFO[v.m][1])}${lines.map(line => `<p>${line}</p>`).join('')}${chips(types(list))}${plans(v)}</a>`;
     return li;
   }
 
@@ -106,7 +94,7 @@ export function initMenu(versions, matches) {
     const count = families[i].length;
     return {
       card: card(v, families[i], `#famille/${v.m}`, title(v), period(families[i]), ...(count > 1 ? [`${count} versions`] : [])),
-      items: families[i].map(w => ({ words: w.words, nation: nation(w.m), year: INFO[w.m][1], tags: TYPES[w.m] }))
+      items: families[i].map(w => ({ m: w.m, words: w.words, nation: nation(w.m), year: INFO[w.m][1], tags: TYPES[w.m] }))
     };
   }), ['famille', 'Aucun véhicule ne correspond.']);
   catalogue(document.getElementById('arsenal'), matches, weaponEntries(), ['arme', 'Aucune arme ne correspond.']);

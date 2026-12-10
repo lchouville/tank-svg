@@ -102,6 +102,8 @@ const SHAPES={
   mg08:[[.1,.2,1.1],[.2,.74,.9],[.74,.8,1.1],[.8,1,.35]],
   revelli:[[.1,.72,.9],[.72,.77,1],[.77,1,.38]],
   mg0815:[[.1,.18,1],[.18,.72,.85],[.72,.78,1],[.78,1,.35]],
+  marlin:[[.1,.72,.45],[.72,1,.62]],
+  m1919:[[.1,.72,.8],[.72,.78,1],[.78,1,.4]],
   kspm14:[[.1,.66,1.05],[.66,.74,.8],[.74,.92,.35],[.92,1,.55]],
   // à air : manchon de la Lewis, ailettes des Hotchkiss
   lewis:[[.1,.84,.9],[.84,.93,.6],[.93,1,.7]],
@@ -110,9 +112,15 @@ const SHAPES={
   // canons
   sixLong:[[0,.45,1],[.45,.97,.65],[.97,1,.8]],
   kw77:[[0,.35,1.15],[.35,.94,.85],[.94,1,1]],
+  trp16:[[0,.4,1.2],[.4,.93,.8],[.93,1,1.05]],
   sixShort:[[0,.5,1.05],[.5,.94,.75],[.94,1,.9]],
   sa18:[[0,.35,1.2],[.35,.9,.85],[.9,1,1]],
   bs75:[[0,.55,1.5],[.55,1,1.15]],
+  mac31:[[.1,.6,.62],[.6,.95,.45],[.95,1,.9]],
+  hps:[[0,.35,1.2],[.35,.9,.85],[.9,1,1]],
+  fedorov:[[.1,.65,.55],[.65,1,.32]],
+  dt:[[.1,.62,.55],[.62,.7,.8],[.7,.94,.4],[.94,1,.7]],
+  c76:[[0,.45,1.2],[.45,.88,.9],[.88,1,1.3]],
   tr75:[[0,.5,1.15],[.5,1,.8]],
   c75:[[0,.55,1.1],[.55,.96,.7],[.96,1,.85]],
   c65:[[0,.45,1.15],[.45,1,.85]],
@@ -227,7 +235,7 @@ function sponson2(plan,s){
 // ---- Renault FT : cotes relevées sur le plan quatre vues (pixels de la vue de côté) ----
 const FTK=2.15;
 const C=(x,y,z)=>P(x*FTK,580-(335-y)*FTK,z*FTK);
-const isFT=id=>id.startsWith('ft');
+const isFT=id=>id.startsWith('ft')||id.startsWith('m17'); // le M1917 est un FT construit sous licence
 function hull2d(pts){
   pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
   const turn=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
@@ -248,28 +256,40 @@ function buildFT(m){
   // Caisse : sections successives (x, demi-largeur, haut, bas) relevées sur les vues de côté et de dessus
   const sec=[[43,23,218,228],[105,45,193,277],[168,62,168,277],[183,66,123,277],[205,70,123,277],[465,70,123,277],[515,68,141,277],[590,27,162,262]];
   const ring=([x,w,t,b])=>[C(x,t,-w),C(x,t,w),C(x,b,w),C(x,b,-w)];
+  const us=m.startsWith('m17'),bs=m==='ft75c',tsf=m==='ftTSF'||m==='m17tsf';
+  if(m==='m17a1')sec.splice(-2,2,[545,68,123,277],[595,68,141,277],[670,27,162,262]); // A1 : caisse allongée
+  const tail=m==='m17a1'?80:0;
   part(0,0,0);
   for(let i=0;i<sec.length-1;i++)solid(ring(sec[i]),ring(sec[i+1]),i<2?HULL2:HULL,{noA:i>0,noB:i<sec.length-2});
-  // Capot moteur en crête
+  // Capot moteur en crête (la casemate du 75 BS le remplace)
+  if(!bs){
   part(150,230,0);
-  prof([[420,92],[455,92],[465,97],[465,123],[420,123]],-25,25,HULL2);
-  prof([[465,97],[515,121],[515,141],[465,123]],-25,25,HULL2);
-  prof([[515,121],[578,150],[578,158],[515,141]],-25,25,HULL2);
+  prof([[420,92],[455+tail,92],[465+tail,97],[465+tail,123],[420,123]],-25,25,HULL2);
+  prof([[465+tail,97],[515+tail,121],[515+tail,141],[465+tail,123]],-25,25,HULL2);
+  prof([[515+tail,121],[578+tail,150],[578+tail,158],[515+tail,141]],-25,25,HULL2);
+  }
   // Coffre latéral et ses sangles
+  if(!us&&!bs){
   part(80,60,360);
   prof([[349,123],[451,123],[451,167],[349,167]],70,100,HULL);
   for(const x of [367,419])prof([[x,121],[x+7,121],[x+7,171],[x,171]],100,102,BELT);
-  // Pot d'échappement
-  part(120,60,-360);
+  }
+  // Pot d'échappement : à droite sur le FT, à gauche sur le M1917
+  const side=us?1:-1;
+  part(120,60,side*360);
   const drum=(x0,x1,y,z,r,col)=>solid(circle(r,12,(u,v)=>[u,v]).map(([u,v])=>C(x0,y+u,z+v)),circle(r,12,(u,v)=>[u,v]).map(([u,v])=>C(x1,y+u,z+v)),col);
-  drum(408,512,150,-87,17,BELT);drum(512,524,147,-87,7,GUN);
+  drum(408+tail,512+tail,150,side*87,17,BELT);drum(512+tail,524+tail,147,side*87,7,GUN);
   // Cric posé sur le pont arrière
-  const tx=m==='ft75'||m==='ftTSF'?382:352;
+  const tx=tsf||m==='ft75'?382:352;
+  if(us){part(0,60,300);prof([[196,150],[300,150],[300,155],[196,155]],70,76,BELT);prof([[286,144],[304,144],[304,161],[286,161]],70,79,GUN)} // barre à outil au flanc gauche
+  if(!us&&!bs){
   part(80,380,120);
   prof([[tx,111],[455,111],[455,119],[tx,119]],31,37,WOOD);
   prof([[tx,102],[tx+12,102],[tx+12,123],[tx,123]],22,46,BELT);
   prof([[430,105],[442,105],[442,123],[430,123]],27,41,BELT);
+  }
   // Queue de franchissement : deux flancs en treillis et patin relevé
+  const tailFrom=faces.length;
   for(const s of [-1,1]){
     part(330,0,s*90);
     prof([[590,158],[700,184],[699,192],[590,169]],s*21,s*27,HULL2);
@@ -280,23 +300,41 @@ function buildFT(m){
   part(330,0,0);
   prof([[699,180],[708,174],[712,180],[703,188]],-40,40,BELT);
   prof([[645,222],[653,217],[657,223],[649,228]],-21,21,BELT);
+  if(tail)for(const f of faces.slice(tailFrom)){f.pts=f.pts.map(([x,y,z])=>[x+tail*FTK,y,z]);f.d=dot(f.n,f.pts[0])}
 
-  const gunType=m.endsWith('c')?'canon':m==='ftR'||m.endsWith('m')?'mg':null;
+  const gunType=m.endsWith('c')?'canon':m==='ftR'||m.endsWith('m')||m==='m17a1'||m==='ft31'?'mg':null;
   const gx=x=>x*FTK,gy=y=>580-(335-y)*FTK;
-  if(m==='ft75'){
+  if(bs){
+    // Casemate fixe, relevée sur le plan 5 vues : sections [x, demi-largeur, haut, bas]
+    const top=[[75,30,163,205],[105,42,108,193],[168,56,76,168],[183,60,71,123],[230,69,52,123],[309,69,25,123],[412,69,25,123],[465,69,57,123],[515,68,89,141],[576,45,129,160],[590,27,141,162]];
     part(0,340,0);
-    const plan=[[182,-38],[182,38],[238,69],[345,66],[376,0],[345,-66],[238,-69]];
-    solid(plan.map(([x,z])=>C(x,123,z)),plan.map(([x,z])=>C(270+(x-270)*.86,55,z*.86)),HULL);
-    part(0,560,0);lathe(285,12,55,26,40,22,HULL2);
-    part(-330,340,0);weapon(ARMS.canon,P(gx(188),gy(90),0),[-1,0,0],170,21);
-  }else if(m==='ftTSF'){
+    for(let i=0;i<top.length-1;i++)solid(ring(top[i]),ring(top[i+1]),HULL,{noA:i>0,noB:i<top.length-2});
+    part(120,420,0);prof([[414,18],[424,18],[584,126],[574,130]],-13,13,HULL2);        // volet arrière en long
+    // Tourelleau d'observation
+    part(0,620,0);
+    lathe(362,12,25,37,-18,29,HULL);lathe(362,12,-18,34,-25,33,HULL2);lathe(362,12,-25,33,-34,15,HULL);
+    // Rotule, canon et son frein au-dessus
+    part(-230,200,0);drum(70,96,147,0,29,HULL2);drum(62,72,147,0,20,HULL2);
+    part(-420,200,0);drum(32,70,136,0,6,GUN);
+    weapon(ARMS.canon,P(gx(70),gy(153),0),[-1,0,0],gx(64),19);
+  }else if(m==='ft75'){
+    // Tourelle haute à pans, d'après le profil : rotule décalée à droite, frein de recul au-dessus
+    const low=[[178,-35],[178,35],[215,80],[300,80],[316,50],[316,-50],[300,-80],[215,-80]];
+    const high=[[205,-30],[205,30],[228,66],[296,66],[308,42],[308,-42],[296,-66],[228,-66]];
+    part(0,230,0);lathe(250,24,123,72,118,72,HULL2);
+    part(0,340,0);solid(low.map(([x,z])=>C(x,118,z)),high.map(([x,z])=>C(x,27,z)),HULL);
+    part(0,560,0);lathe(268,12,27,24,20,20,HULL2);
+    part(-280,340,0);drum(176,200,88,-18,23,HULL2);
+    part(-420,340,0);drum(132,182,66,-18,7,GUN);
+    weapon(ARMS.canon,P(gx(178),gy(90),-18*FTK),[-1,0,0],gx(50),19);
+  }else if(tsf){
     const block=(x0,x1,y0,y1,z0,z1)=>{const q=[[x0,z0],[x0,z1],[x1,z1],[x1,z0]];solid(q.map(([x,z])=>C(x,y0,z)),q.map(([x,z])=>C(x,y1,z)),HULL)};
     const round=(r,y0,y1,col)=>solid(circle(r,16,(u,v)=>C(300+u,y0,42+v)),circle(r*.86,16,(u,v)=>C(300+u,y1,42+v)),col);
     part(0,340,0);block(188,356,123,60,-92,92);
     part(0,560,0);block(249,356,60,8,-8,92);round(38,8,-4,HULL);round(32,-4,-12,HULL2);
     prof([[340,8],[345,8],[345,-40],[340,-40]],39,45,BELT);
   }else{
-    const round=m==='ftR',girod=m[2]==='G',n=round?20:girod?24:8,R=round?75:girod?76:80;
+    const round=m==='ftR',girod=m[2]==='G'||m==='ft31',n=round?20:girod?24:8,R=round?75:girod?76:80;
     part(0,230,0);lathe(258,24,123,76,118,76,HULL2);
     part(0,340,0);
     const cast=faces.length;
@@ -311,15 +349,39 @@ function buildFT(m){
     smooth(dome,true);
     // Masque et armement
     const front=girod?186:182;
-    part(-280,340,0);prof([[front-4,113],[front+10,68],[front+30,68],[front+30,113]],-31,31,HULL2);
+    part(-280,340,0);
+    if(us){prof([[front-4,113],[front+10,68],[front+30,68],[front+30,113]],-27,27,HULL2);drum(front-12,front,92,0,24,HULL2)}
+    else prof([[front-4,113],[front+10,68],[front+30,68],[front+30,113]],-31,31,HULL2);
     part(-480,340,0);
-    if(gunType==='canon')cannon(gx(front+4),gy(92),0,140);
-    else gun(gx(front+4),gy(92),0,0,-140);
+    const muzzle=us?front-8:front+4;
+    if(gunType==='canon')cannon(gx(muzzle),gy(92),0,140);
+    else if(gunType)gun(gx(muzzle),gy(92),0,0,-140);
+    if(m==='ftProj'){
+      // Mât en treillis posé sur la tourelle, sa tête (détail du profil), projecteur et coffre sur la queue
+      const bar=(a,b,r=4)=>rod(C(...a),C(...b),r*FTK,BELT);
+      const leg=(x,s,y)=>{const t=(50-y)/270;return[x+(x<255?8:-12)*t,y,s*(34-18*t)]};
+      part(0,760,0);
+      for(const x of [208,305])for(const s of [-1,1])bar(leg(x,s,50),leg(x,s,-220));
+      for(const y of [-60,-140,-220])for(const s of [-1,1]){bar(leg(208,s,y),leg(305,s,y),2.5);bar(leg(208,-1,y),leg(208,1,y),2.5);bar(leg(305,-1,y),leg(305,1,y),2.5)}
+      for(const s of [-1,1])for(const [a,b] of [[-60,-140],[-140,-220]]){bar(leg(208,s,a),leg(305,s,b),1.5);bar(leg(305,s,a),leg(208,s,b),1.5)}
+      // Partie haute : le profil l'interrompt, sa hauteur réelle n'est donc pas connue
+      const top=(side,s,t)=>[side<0?216+28*t:293-27*t,-220-180*t,s*(16-8*t)];
+      for(const side of [-1,1])for(const s of [-1,1])bar(top(side,s,0),top(side,s,1),3.5);
+      for(const t of [.5,1])for(const s of [-1,1]){bar(top(-1,s,t),top(1,s,t),2);bar(top(-1,-1,t),top(-1,1,t),2);bar(top(1,-1,t),top(1,1,t),2)}
+      for(const s of [-1,1])for(const [a,b] of [[0,.5],[.5,1]]){bar(top(-1,s,a),top(1,s,b),1.5);bar(top(1,s,a),top(-1,s,b),1.5)}
+      prof([[232,-400],[280,-400],[308,-416],[280,-432],[232,-432]],-14,14,HULL);
+      bar([255,-432,0],[255,-448,0],4);
+      prof([[218,-455],[290,-455],[290,-447],[218,-447]],-7,7,HULL2);
+      part(420,260,0);
+      prof([[605,150],[642,150],[642,172],[605,172]],-24,24,HULL2);
+      solid(circle(26,14,(u,v)=>C(668+u,134+v,-20)),circle(26,14,(u,v)=>C(668+u,134+v,20)),HULL);
+      bar([668,160,0],[650,172,0],5);
+    }
   }
   return faces.splice(0);
 }
 // Train de roulement du FT dessiné sur le flanc de chaque chenille, relatif à son contour
-function ftRunningGear(f,add){
+function ftRunningGear(f,add,solidIdler){
   const xs=f.pts.map(p=>p[0]),ys=f.pts.map(p=>p[1]),z=f.pts[0][2];
   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const at=([x,y])=>[x0+(x-14)/521*(x1-x0),y1-(y-170)/164*(y1-y0),z];
@@ -337,7 +399,7 @@ function ftRunningGear(f,add){
   poly([[52,258],[398,257],[398,268],[381,281],[398,296],[404,303],[126,303],[58,276]],FRAME);        // flasque
   for(const x of [150,200,250,300,350])disc(x,297,2.5,SLOT,6,false);
   disc(86,246,60,METAL,26);disc(86,246,52,PAD,26);disc(86,246,34,METAL,18);    // roue folle
-  for(let k=0;k<8;k++){const a=k*Math.PI/4+.35;disc(86+43*Math.cos(a),246+43*Math.sin(a),6,SLOT,8)}
+  if(!solidIdler)for(let k=0;k<8;k++){const a=k*Math.PI/4+.35;disc(86+43*Math.cos(a),246+43*Math.sin(a),6,SLOT,8)}
   disc(86,246,11,FRAME,10);disc(86,246,4,SLOT,8,false);
   poly([[86,241],[214,241],[214,249],[86,249]],FRAME);                          // tendeur
   poly(circle(1,28,(u,v)=>[u,v]).map(([u,v],i)=>[486+u*(i%2?36:44),261+v*(i%2?36:44)]),METAL); // barbotin
@@ -378,7 +440,7 @@ function planKit(x0,len,ground){
     else if(dir[0]==='x')stamp(dir,Z(a),Y(b),s,color);
     else stamp(dir,X(a),Z(b),s,color);
   };
-  return{prof,slab,rect,loft,lathe,seg,gunTo,mark};
+  return{prof,slab,rect,loft,lathe,seg,gunTo,mark,at:D,len:d=>d*K};
 }
 const SC=()=>planKit(3,322,227),AV=()=>planKit(43,440,207),M8=()=>planKit(7,313,132),
       M4=()=>planKit(44,302,101),KW=()=>planKit(8,420,115),LK=()=>planKit(237,428,230),FI=()=>planKit(112,1135,753);
@@ -733,6 +795,11 @@ function planDetails(id,stamp){
     at('y+',805,0,ngon(17,14),PLATE);at('y+',865,0,rect(32,190),SLOT);
     for(let z=-84;z<=84;z+=21)at('y+',865,z,rect(40,6),PLATE);
     for(const z of [-62,62]){at('y+',760,z,ngon(12,10),SLOT);at('y+',900,z,ngon(12,10),SLOT)}
+  }else if(id==='su18'){
+    const {rect,at,both}=make(planKit(12,1470,722));
+    const star=r=>Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,d=i%2?r*.4:r;return[d*Math.cos(a),d*Math.sin(a)]});
+    both(655,170,star(52),[200,52,40]);
+    for(const z of [-38,38]){at('x+',z,130,rect(70,200),PLATE);at('x+',z>0?12:-12,130,rect(8,50),SLOT)}  // portes arrière
   }else if(id==='mk8'){
     const {rect,at,both}=make(M8());
     for(const [x,y] of [[40,86],[49,93],[57,100],[67,108],[78,112]])both(x,y,ngon(3,8),SLOT);
@@ -1042,10 +1109,86 @@ function planTsar(){
   k.seg([1225,600,0],[1300,664,0],10,HULL2);
   return faces.splice(0);
 }
+// ---- T-18 et SU-18 : cotes en pixels du plan du T-18 (le SU-18 reprend son châssis) ----
+function planT18(spg){
+  const k=planKit(12,1470,722),{prof,slab,loft,lathe,seg,gunTo}=k;
+  const track=[[12,560],[22,510],[50,465],[90,440],[135,432],[420,410],[600,412],[800,430],[1080,470],[1140,520],[1158,570],[1140,620],[1090,670],[1000,700],[850,722],[250,722],[120,690],[40,630]];
+  for(const s of [-1,1]){part(0,0,s*230);prof(track,s*188,s*295,BELT,{cap:FRAME})}
+  part(0,0,0);
+  loft([[120,100,100,402,440],[215,135,135,390,520],[420,186,186,362,650],[480,186,186,270,650],[960,186,186,270,650],[1065,186,186,282,600],[1100,150,150,420,560]],HULL);
+  // Niches au-dessus des chenilles
+  for(const s of [-1,1]){part(0,80,s*300);
+    const plan=[[500,s*180],[630,s*277],[885,s*277],[975,s*180]];
+    slab(plan,372,plan,278,HULL);
+    // Garde-boue : tôle mince sur toute la longueur de la chenille, avec sa patte avant
+    const fender=[[150,396],[420,362],[665,360],[965,427],[1075,449]];
+    for(let i=0;i<fender.length-1;i++){const [[a,ya],[b,yb]]=[fender[i],fender[i+1]];prof([[a,ya],[b,yb],[b,yb+10],[a,ya+10]],s*188,s*296,HULL2)}
+    prof([[150,400],[172,398],[172,434],[150,436]],s*272,s*292,HULL2);
+  }
+  part(160,260,0);prof([[858,270],[893,222],[915,215],[1000,270]],-70,70,HULL2);   // prise d'air du moteur
+  // Queue de franchissement
+  for(const s of [-1,1]){part(330,0,s*90);
+    prof([[1075,398],[1405,396],[1405,418],[1080,422]],s*66,s*86,HULL2);
+    prof([[1130,545],[1398,404],[1420,420],[1150,572]],s*66,s*80,HULL2);
+    prof([[1150,420],[1170,420],[1195,535],[1175,545]],s*66,s*76,HULL2);
+    prof([[1396,398],[1468,312],[1482,320],[1420,420]],s*66,s*86,BELT);
+  }
+  part(330,0,0);prof([[1330,398],[1405,397],[1405,410],[1330,411]],-66,66,HULL2);
+  if(spg){
+    // Casemate : pan avant évasé puis flanc arrière en triangle (arête en diagonale sur le plan couleur)
+    part(0,380,0);
+    slab([[220,-110],[220,110],[520,190],[817,190],[817,-190],[520,-190]],278,[[330,-80],[330,80],[630,160],[631,160],[631,-160],[630,-160]],-10,HULL);
+    // Armature ouverte qui porte la casemate à l'avant : deux montants par côté et une traverse
+    for(const s of [-1,1]){part(0,150,s*110);
+      prof([[218,278],[248,278],[246,390],[216,392]],s*86,s*106,HULL2);
+      prof([[398,278],[430,278],[430,368],[398,374]],s*86,s*106,HULL2);
+    }
+    part(-60,150,0);prof([[218,278],[248,278],[248,296],[218,296]],-86,86,HULL2);
+    part(-300,260,0);
+    // Jonction : collerette sur le pan incliné, manchon, tube plus fin et berceau relié sous le manchon
+    seg([300,150,0],[240,150,0],50,HULL2);
+    seg([252,134,0],[178,134,0],31,GUN);seg([178,134,0],[84,134,0],20,GUN);seg([84,134,0],[-2,134,0],25,BELT);
+    seg([258,185,0],[96,185,0],15,BELT);
+    prof([[182,140],[212,140],[212,184],[182,184]],-11,11,BELT);
+    weapon(ARMS.canon,k.at(290,134,0),[-1,0,0],k.len(290),1);
+  }else{
+    part(0,330,0);
+    const low=[[462,0],[515,-183],[750,-183],[855,0],[750,183],[515,183]],high=[[500,0],[540,-142],[730,-142],[815,0],[730,142],[540,142]];
+    slab(low,270,high,117,HULL);
+    part(0,520,0);lathe(652,16,117,102,78,102,HULL2);
+    lathe(652,16,78,118,45,112,HULL);lathe(652,16,45,112,14,70,HULL);
+    // Canon à gauche, mitrailleuse jumelée à droite, chacun sur son pan avant
+    part(-300,330,120);prof([[462,150],[515,145],[515,235],[466,232]],55,125,HULL2);
+    gunTo([495,181,90],[312,181,143],13,true);seg([480,208,95],[372,208,126],12,BELT);
+    part(-300,330,-120);seg([505,198,-86],[478,198,-94],30,HULL2);
+    for(const dz of [-9,9])gunTo([500,198,-88+dz],[405,198,-116+dz],7);
+  }
+  return faces.splice(0);
+}
+// Train de roulement du T-18 : suspension à ressorts verticaux
+function t18Gear(f,add){
+  const xs=f.pts.map(p=>p[0]),ys=f.pts.map(p=>p[1]),z=f.pts[0][2];
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const at=([x,y])=>[x0+(x-12)/1146*(x1-x0),y1-(y-410)/312*(y1-y0),z];
+  const poly=(p,col,line=true)=>add(f,p.map(at),col,line);
+  const disc=(x,y,r,col,n=16,line=true)=>poly(circle(r,n,(u,v)=>[x+u,y+v]),col,line);
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,hx=(x1-x0)/2,hy=(y1-y0)/2;
+  add(f,f.pts.map(p=>[cx+(p[0]-cx)*(hx-24)/hx,cy+(p[1]-cy)*(hy-24)/hy,z]),SLOT);
+  poly([[230,470],[600,445],[900,460],[1000,540],[960,625],[270,625],[225,560]],HULL2,false);
+  for(const [x,y] of [[390,445],[490,442],[590,442],[825,462]]){disc(x,y,26,METAL,14);disc(x,y,8,SLOT,8,false)}
+  for(const x of [435,655,880]){poly([[x-14,490],[x+14,490],[x+14,525],[x-14,525]],METAL);poly([[x-28,525],[x+28,525],[x+28,615],[x-28,615]],FRAME);poly([[x-12,615],[x+12,615],[x+12,660],[x-12,660]],METAL)}
+  for(const x of [282,377,492,600,715,818,932]){disc(x,673,40,METAL,18);disc(x,673,27,PAD,16);disc(x,673,9,SLOT,8,false)}
+  poly([[303,632],[318,642],[418,508],[403,498]],METAL);                                  // tendeur
+  poly([[135,553],[300,545],[300,560],[135,568]],FRAME);
+  disc(135,560,115,METAL,30);disc(135,560,96,HULL,28);disc(135,560,32,METAL,14);disc(135,560,12,SLOT,8,false);
+  poly(circle(1,28,(u,v)=>[u,v]).map(([u,v],i)=>[1052+u*(i%2?80:96),580+v*(i%2?80:96)]),METAL);
+  disc(1052,580,66,HULL,22);disc(1052,580,32,METAL,14);disc(1052,580,15,SLOT,8,false);
+}
+
 function buildExtra(m){
   if(m==='mkD')return buildMark('mk4',false);
   if(m==='a7M')return buildA7('a7');
-  const drawn={sc1:()=>planSaint(false),sc2:()=>planSaint(true),mk8:planMk8,kw:planKW,lk2:planLK,f21:()=>planFiat(false),f30:()=>planFiat(true),tsar:planTsar}[m];
+  const drawn={sc1:()=>planSaint(false),sc2:()=>planSaint(true),mk8:planMk8,kw:planKW,lk2:planLK,f21:()=>planFiat(false),f30:()=>planFiat(true),tsar:planTsar,t18:()=>planT18(false),su18:()=>planT18(true)}[m];
   if(drawn)return drawn();
   BUILD[m]();
   return faces.splice(0);
@@ -1058,6 +1201,8 @@ const PALETTES={ // coque, coque sombre, chenille, flanc, bois, armes
   'France':[[126,160,140],[104,136,120],[82,86,86],[114,148,130],[178,138,90],[62,68,76]],
   'Allemagne':[[148,160,150],[124,136,128],[80,82,84],[136,148,138],[170,132,90],[60,64,72]],
   'Italie':[[184,170,116],[158,144,96],[90,86,78],[172,158,106],[168,122,78],[66,68,72]],
+  'États-Unis':[[128,134,88],[108,114,74],[80,82,74],[118,124,80],[170,128,80],[62,64,68]],
+  'URSS':[[108,140,86],[90,118,72],[80,82,74],[98,128,78],[176,132,80],[58,62,66]],
   'Russie':[[112,156,96],[92,132,80],[82,84,78],[102,144,88],[180,134,80],[60,64,68]]
 };
 const FRAMED=['willie','mk1','mk2','mk3','mk4','mark5','mk5s','mkD','a7U','medB','kw','whip'];
@@ -1100,8 +1245,10 @@ function decorate(list,id){
       disc(.82,SLOT);
       for(let i=0;i<12;i++){const a=i*Math.PI/6,c=Math.cos(a),n=Math.sin(a),w=r*.045;add(f,[[cx-w*n,cy+w*c,z],[cx+r*.84*c-w*n,cy+r*.84*n+w*c,z],[cx+r*.84*c+w*n,cy+r*.84*n-w*c,z],[cx+w*n,cy-w*c,z]],WOOD,false)}
       disc(.24,WOOD);
+    }else if(f.track==='cap'&&(id==='t18'||id==='su18')){
+      t18Gear(f,add);
     }else if(f.track==='cap'&&isFT(id)){
-      ftRunningGear(f,add);
+      ftRunningGear(f,add,id.startsWith('m17'));
     }else if(f.track==='cap'&&(GEAR[id]||id==='f21'||id==='f30')){
       planGear(f,add,id);
     }else if(f.track==='cap'){
@@ -1200,13 +1347,19 @@ function details(id,stamp){
     eye('x-',-65,90,56,44);eye('x-',65,90,56,44);
   }else if(isFT(id)){
     const X=x=>x*FTK,Y=y=>580-(335-y)*FTK,Z=z=>z*FTK;
+    if(id!=='ft75c'){
     stamp('x-',Z(0),Y(143),rectangle(36,11));                                   // volet du pilote
     for(const s of [-1,1]){stamp('x-',Z(s*48),Y(143),rectangle(30,9));stamp('x-',Z(s*13),Y(184),rectangle(9,34))}
+    if(id.startsWith('m17'))for(const s of [-1,1])stamp('x-',Z(s*30),Y(160),rectangle(20,8)); // fentes en plus
+    }
     stamp('x+',Z(0),Y(215),rectangle(110,170),PLATE);                           // porte arrière
-    if(id!=='ft75'&&id!=='ftTSF')flanks(X(262),Y(88),rectangle(40,10));
+    if(id==='ft31'){stamp('z+',X(466),Y(150),circle(52,18,(u,v)=>[u,v]),SLOT);stamp('z+',X(466),Y(150),circle(30,14,(u,v)=>[u,v]),METAL)}
+    if(id==='ft75c')flanks(X(362),Y(0),rectangle(40,11));
+    else if(id!=='ftTSF'&&id!=='m17tsf')flanks(X(262),Y(id==='ft75'?55:88),rectangle(40,10));
     else flanks(X(250),Y(90),rectangle(55,12));
-    for(let k=0;k<4;k++)stamp('y+',X(478+k*10),Z(48),rectangle(10,70),SLOT);    // persiennes du moteur
-    for(let k=0;k<4;k++)stamp('y+',X(478+k*10),Z(-48),rectangle(10,70),SLOT);
+    const rear=id==='m17a1'?558:478;
+    for(let k=0;k<4;k++)stamp('y+',X(rear+k*10),Z(48),rectangle(10,70),SLOT);    // persiennes du moteur
+    for(let k=0;k<4;k++)stamp('y+',X(rear+k*10),Z(-48),rectangle(10,70),SLOT);
     stamp('z+',X(260),Y(133),rectangle(110,14),PLATE);
   }else if(id==='a7'||id==='a7F'||id==='a7M'){
     const S=2,at=(x,y)=>[x*S,580-y*S];
@@ -1272,7 +1425,7 @@ function details(id,stamp){
 export function buildModel(key, male) {
   ARMS=loadout(key,male);
   if (key==='willieT') return decorate([...willie, ...turret], 'willie');
-  const raw = key==='willie'?willie:EXTRA[key]?buildExtra(key):key.startsWith('ft')?buildFT(key):key.startsWith('a7')?buildA7(key):buildMark(key,male);
+  const raw = key==='willie'?willie:isFT(key)?buildFT(key):EXTRA[key]?buildExtra(key):key.startsWith('a7')?buildA7(key):buildMark(key,male);
   return decorate(raw, key);
 }
 export { dot, circle, PALETTES, HULL, HULL2, BELT, FRAME, WOOD, GUN, PLATE, RIVET, INK };

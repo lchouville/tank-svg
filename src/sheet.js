@@ -3,6 +3,7 @@ import { loadJSON } from './utils/jsonloader.js';
 import { INFO, TYPES, slug, nation } from './data/tanks.js';
 import { planTags } from './data/plans.js';
 import { WEAPONS, mounts } from './data/weapons.js';
+import { usersGrid } from './data/flags.js';
 
 const FIELDS = {
   name: 'Désignation', surname: 'Surnom', nation: 'Nation', date: 'Conception', type: 'Type', crew: 'Équipage', roles: 'Rôles',
@@ -36,6 +37,7 @@ export function fillSheet(dl, v) {
     else if (field === 'plans') dd.append(...planTags(slug(v)).map(([text, kind]) => Object.assign(document.createElement('span'), { className: `tag ${kind}`, textContent: text })));
     else if (field === 'weapons') dd.append(...carried.map(([id, n]) => Object.assign(document.createElement('a'), { className: 'tag', href: `#armes/${id}`, textContent: (n ? `${n} × ` : '') + WEAPONS[id].name })));
     else if (field === 'arcs') dd.append(...info.arcs.map(text => Object.assign(document.createElement('div'), { textContent: text })));
+    else if (field === 'users') { dt.className = dd.className = 'wide'; dd.append(usersGrid(value, INFO[v.m][1])); }
     else dd.textContent = value;
     return [dt, dd];
   }));

@@ -73,3 +73,8 @@ dd .tag{margin-bottom:4px}
 /* Fiches d'armement et liens vers elles */
 a.tag{color:inherit;text-decoration:none;margin:0 4px 4px 0}a.tag:hover,a.tag:focus-visible{border-color:var(--ink)}
 .rows li>div p{margin:8px 0 0;line-height:1.5}
+/* Pays utilisateurs : une case par pays, drapeau et mode d'acquisition, sur toute la largeur de la fiche */
+dl .wide{grid-column:1/-1}dd.wide p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.users{list-style:none;margin:4px 0 6px;padding:1px 0 0 1px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.rows .users li,.users li{display:flex;flex-direction:row;align-items:flex-start;gap:7px;margin:-1px 0 0 -1px;padding:6px 8px;border:1px solid var(--grid);border-radius:0;background:none}
+.users span{min-width:0;line-height:1.25}.users small{display:block;color:var(--muted)}

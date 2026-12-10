@@ -1,7 +1,7 @@
 import { buildModel, dot, circle } from './engine/models.js';
 import { build, view } from './engine/render.js';
 import { initMenu } from './menu.js';
-import { INFO, FAMILY, slug, single, nation, NATION_WORDS, ORDER, fullName, armament, plain } from './data/tanks.js';
+import { INFO, FAMILY, slug, single, nation, NATION_WORDS, ORDER, fullName, armament, plain, matches } from './data/tanks.js';
 import { fillSheet } from './sheet.js';
 
 const cache={};
@@ -109,9 +109,6 @@ const VERSIONS=Object.keys(INFO).flatMap(m=>(single(m)?[false]:[true,false]).map
   const name=fullName(m,male),arms=armament(m,male);
   return{m,male,name,arms,words:plain(name+' '+INFO[m][2]+' '+NATION_WORDS[nation(m)]+' '+arms.replace(/\d+/g,'')).split(/[^a-z0-9*]+/).filter(Boolean)};
 }));
-// Les numéros (chiffres ou romains) doivent correspondre exactement, le reste par début de mot
-const matches=(v,q)=>plain(q).split(/[^a-z0-9*]+/).filter(Boolean).every(t=>
-  /^([ivx]+|\d)\*?$/.test(t)?v.words.some(w=>w===t||w===t+'*'):v.words.some(w=>w.startsWith(t)));
 VERSIONS.sort((a,b)=>ORDER.indexOf(nation(a.m))-ORDER.indexOf(nation(b.m)));
 const current=()=>VERSIONS.find(v=>v.m===key&&(single(key)||v.male===male));
 let found=[],active=0;

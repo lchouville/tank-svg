@@ -1,5 +1,6 @@
 // Fiche d'une arme (#armes/<id>), dans le même cadre que la page d'une famille. La liste (#armes) est dans menu.js.
 import { WEAPONS, mounts } from './data/weapons.js';
+import { usersGrid } from './data/flags.js';
 import { slug } from './data/tanks.js';
 
 const FIELDS = {
@@ -19,7 +20,9 @@ function row(id, versions) {
     el('div', { className: 'picture' }, el('img', { src: `img/arme-${id}.svg`, alt: '', loading: 'lazy' })),
     el('div', {},
       el('dl', {}, ...Object.entries(FIELDS).filter(([field]) => arm[field])
-        .flatMap(([field, label]) => [el('dt', {}, label), el('dd', {}, arm[field])])),
+        .flatMap(([field, label]) => field === 'users'
+        ? [el('dt', { className: 'wide' }, label), el('dd', { className: 'wide' }, usersGrid(arm[field], arm.year))]
+        : [el('dt', {}, label), el('dd', {}, arm[field])])),
       el('p', {}, arm.history),
       el('p', { className: 'tags' }, arm.planned ? 'Prévu sur : ' : 'Monté sur : ', ...users.map(v => el('a', { className: 'tag', href: `#${slug(v)}` }, v.name))),
       el('p', { className: 'note' }, 'Sources : ', ...arm.sources.map(([label, href]) => el('a', { href, target: '_blank', rel: 'noopener' }, `${label} `)))));
