@@ -27,6 +27,7 @@ export const FLAGS = {
   'États-Unis': rect('#b22234') + line('#fff', 1.55, 'M0 2.3h30M0 5.4h30M0 8.5h30M0 11.6h30M0 14.7h30M0 17.8h30') + rect('#3c3b6e', 0, 0, 13, 10.8),
   'Suède': nordic('#006aa7', '#fecc00'),
   'Afghanistan': v('#000', '#b0122b', '#007a36') + disc('#fff', 3),
+  'Afrique du Sud': h('#ff7f00', '#fff', '#0b1c8c'),
   'Albanie': rect('#e41e20') + eagle,
   'Argentine': h('#74acdf', '#fff', '#74acdf') + disc('#f6b40e', 2.2),
   'Australie': rect('#012169') + canton + star('#fff', 7.5, 15.5, 3) + star('#fff', 23, 8, 2) + star('#fff', 23, 16, 2),

@@ -94,7 +94,7 @@ export function view(yawD,pitchD,k,ox,oy,root,id){
       if(dot(f.n,V)<=1e-4)continue;
       // Ombrage en aplats : trois tons seulement
       const lit=dot([dot(f.n,R),dot(f.n,U),dot(f.n,V)],L);
-      const c=rgb(colors.get(f.color)||f.color,lit>.72?1.25:lit>.35?1.08:.84);
+      const c=rgb(colors.get(f.color)||f.color,lit>.720001?1.25:lit>.35?1.08:.84);
       const pts=f.pts.map(xy),d='M'+pts.join('L')+'Z';
       let edges='';
       pts.forEach((q,i)=>{if(f.edge[i])edges+='M'+q+'L'+pts[(i+1)%pts.length]});

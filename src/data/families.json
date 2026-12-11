@@ -1,4 +1,156 @@
 {
+  "lzm": {
+    "history": [
+      "Conçue à partir de 1915 chez Ansaldo sur le châssis du camion léger Lancia 1Z, l’automitrailleuse 1Z porte deux tourelles superposées : deux mitrailleuses en bas, une troisième dans la petite tourelle du haut. Deux lames coupe-fil partent de la proue.",
+      "La tourelle haute rendait la voiture instable hors des routes : la version modifiée, la 1ZM, la supprime et place la troisième mitrailleuse à l’arrière. Principal blindé italien de la Grande Guerre, elle sert encore en Espagne, en Afrique et dans le Dodécanèse."
+    ],
+    "sources": [
+      ["Wikipédia (it) : Lancia 1Z", "https://it.wikipedia.org/wiki/Lancia_1Z"],
+      ["Wikipédia (en) : Lancia 1Z (camion)", "https://en.wikipedia.org/wiki/Lancia_1Z"]
+    ]
+  },
+  "wam": {"history": ["En 1915, Ségur et Lorfeuvre habillent d’une caisse blindée un châssis de camion américain White : une vingtaine d’automitrailleuses portent dans la même tourelle un canon de 37 mm et une mitrailleuse. La production reprend en 1917, avec environ 230 voitures à deux postes de conduite, livrées à partir de 1918 par Berliet puis Renault.", "Principale automitrailleuse de la cavalerie française jusqu’au début des années 1930, elle sert au Maroc, au Levant et en Indochine.", "Les caisses sont ensuite reportées sur un châssis Laffly de 50 ch (AMD 50, à partir de 1932). L’AMD 80, à caisse neuve des ateliers de Vincennes et canon-mitrailleuse de 13,2 mm, suit en 1933 à 28 exemplaires."], "sources": [["Wikipédia (en) : White AM armoured car", "https://en.wikipedia.org/wiki/White_AM_armoured_car"], ["Wikipédia (fr) : White TBC", "https://fr.wikipedia.org/wiki/Automitrailleuse_White_TBC"], ["Wikipédia (fr) : Laffly 50 AM", "https://fr.wikipedia.org/wiki/Laffly_50_AM"], ["Wikipédia (fr) : Laffly 80 AM", "https://fr.wikipedia.org/wiki/Laffly_80_AM"], ["Tank Encyclopedia : White-Laffly AMD 50", "https://tank-afv.com/ww2/france/White_Laffly_AMD-50.php"]]},
+  "wh17": {"history": ["La White Motor Company de Cleveland construit des automitrailleuses depuis 1915. Pour le modèle 1917, elle s’associe aux forges Van Dorn : la caisse porte à l’arrière une petite tourelle tournante servie par un seul homme.", "Les sources divergent sur sa suite : une trentaine d’exemplaires pour l’une, aucune série pour l’autre, le dessin évoluant vers la White AEF de 1918."], "sources": [["Wikipédia (en) : White armored car", "https://en.wikipedia.org/wiki/White_armored_car"], ["Tank Encyclopedia : White Armoured Car", "https://tank-afv.com/ww1/USA/White-Armoured-Car.php"]]},
+  "gc1": {"history": ["En 1916, le major Gregg, de la firme Metropolitan, et Walter Wilson dessinent un porte-canon à partir de la mécanique du char Mark I. L’artillerie n’en veut pas, mais Lloyd George passe outre et en commande 50. Le canon est treuillé à reculons sur la plate-forme avant, ses roues déposées et accrochées aux flancs.", "Les premiers engagements datent de la troisième bataille d’Ypres, en 1917. En 1918, les compagnies de porte-canons deviennent des compagnies de ravitaillement : elles transportent munitions et vivres, notamment au Hamel et à Amiens.", "Deux exemplaires sont convertis en engins de relevage : kiosques supprimés, plate-forme couverte et grue à main. Un Mark II, à plate-forme arrière, n’a existé qu’à l’état de maquette."], "sources": [["Wikipédia (en) : Gun Carrier Mark I", "https://en.wikipedia.org/wiki/Gun_Carrier_Mark_I"]]},
+  "ev4": {
+    "history": [
+      "En octobre 1914, le haut commandement allemand demande une automitrailleuse à Büssing, Daimler et Ehrhardt. Les premières Ehrhardt, à quatre roues motrices, servent sur le front de Roumanie à partir de l’automne 1916, ce qui amène de nouvelles commandes.",
+      "Le modèle de 1917, allégé d’environ 1,7 t, reçoit une tourelle tournante. Une dernière série est construite en 1919 pour le maintien de l’ordre, et des E-V/4 restent dans la police allemande entre les deux guerres. Un exemplaire carrossé par Siderius sert aux Pays-Bas."
+    ],
+    "sources": [
+      ["Wikipédia (de) : Ehrhardt E-V/4 Straßenpanzerwagen", "https://de.wikipedia.org/wiki/Ehrhardt_E-V/4_Stra%C3%9Fenpanzerwagen"],
+      ["Wikipédia (en) : Ehrhardt E-V/4", "https://en.wikipedia.org/wiki/Ehrhardt_E-V/4"]
+    ]
+  },
+  "a5p": {
+    "history": [
+      "En octobre 1914, le haut commandement allemand demande une automitrailleuse à Büssing, Daimler et Ehrhardt. Büssing livre en 1915 un grand engin à quatre roues motrices, qui peut être conduit de l’avant comme de l’arrière.",
+      "Ses trois mitrailleuses se déplacent entre dix trappes de tir. Le modèle d’Ehrhardt lui est préféré. Les sources se contredisent sur le nombre construit (un ou trois), la masse et l’équipage ; l’engin sert sur les fronts de l’Est, et de Roumanie selon la source anglaise."
+    ],
+    "sources": [
+      ["Wikipédia (de) : Büssing A5P", "https://de.wikipedia.org/wiki/B%C3%BCssing_A5P"],
+      ["Wikipédia (en) : Büssing A5P", "https://en.wikipedia.org/wiki/B%C3%BCssing_A5P"]
+    ]
+  },
+  "pgAC": {
+    "history": [
+      "Fin août 1914, le général Gallieni, gouverneur militaire de Paris, réclame une artillerie légère mobile. Des Peugeot de tourisme sont d’abord blindées sommairement, puis le parc automobile de Vincennes dessine sous le capitaine Renaud le modèle 1915, produit à partir de décembre 1914.",
+      "La voiture porte soit un canon de 37 mm (AC), soit une mitrailleuse Hotchkiss de 8 mm (AM), sur le même pivot ; à partir de 1917, des auto-canons sont convertis en automitrailleuses. Le châssis, trop chargé, est jugé faible.",
+      "Après la guerre, des Peugeot servent au Maroc, en Indochine, en Pologne, en Roumanie et en Yougoslavie. Le modèle 1914, en partie en bois, n’est pas encore dans l’encyclopédie. Le plan suivi est celui d’un Type 148, dit modèle 1918."
+    ],
+    "sources": [
+      ["Wikipédia (fr) : Auto-canon Peugeot", "https://fr.wikipedia.org/wiki/Auto-canon_Peugeot"],
+      ["Wikipédia (en) : Peugeot armoured car", "https://en.wikipedia.org/wiki/Peugeot_armoured_car"]
+    ]
+  },
+  "gar": {
+    "history": [
+      "Étudiée à l’usine Poutilov à l’initiative du général Filatov, cette lourde automitrailleuse à canon devait appuyer les sections d’automitrailleuses. Elle repose sur un camion américain Garford de 5 t à transmission par chaînes.",
+      "Le canon de 76,2 mm « contre-assaut » prend place dans une tourelle à l’arrière. Avec jusqu’à 11 t pour 30 ch, la voiture est très sous-motorisée et ne quitte guère les routes, mais elle est appréciée pour sa puissance de feu et sa robustesse.",
+      "Quarante-huit exemplaires sont construits en 1915 et 1916 ; ils servent pendant la guerre civile et jusque dans les années 1930."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Garford-Putilov armoured car",
+        "https://en.wikipedia.org/wiki/Garford-Putilov_armoured_car"
+      ]
+    ]
+  },
+  "ford3": {
+    "history": [
+      "Étudié à partir du milieu de 1917 comme une solution moins chère à côté du Renault FT, ce petit char à deux hommes est propulsé par deux moteurs de Ford T.",
+      "Quinze exemplaires sortent ; l’un part en essais en France en octobre 1918. L’armistice annule la commande de 15 000 chars, que le corps blindé américain jugeait déjà insuffisants.",
+      "L’armée française le préfère comme tracteur d’artillerie pour le canon de 75 et en commande 1 500, annulés eux aussi."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : M1918 Ford 3-ton tank",
+        "https://en.wikipedia.org/wiki/M1918_Ford_3-ton_tank"
+      ]
+    ]
+  },
+  "c2": {
+    "history": [
+      "Dès l’été 1916, les Forges et Chantiers de la Méditerranée reçoivent la commande d’un char lourd, restée longtemps sans suite. L’équipe de Renault apporte son aide, et une maquette en bois est présentée en janvier 1917.",
+      "Développé pendant la guerre, le 2C n’est construit qu’en 1921, à dix exemplaires. Par ses dimensions, c’est le plus grand char jamais mis en service.",
+      "En 1940, son intérêt est surtout de propagande : évacués devant l’avance allemande, les chars ne peuvent atteindre leur refuge et sont sabordés.",
+      "Deux versions dérivées existent. Pour le 2C bis, le ministre prescrit en décembre 1922 d’étudier un canon court de 155 mm : le Champagne reçoit un Schneider 155 S en tourelle moulée. Les essais durent jusqu’en 1934 selon Wikipédia, d’autres sources parlant d’une conversion annulée dès 1926 ; la tourelle est réemployée sur la ligne Mareth. Fin 1939, un char devenu le Lorraine est surblindé à 90 mm à l’avant et 65 mm sur les flancs, pour environ 75 t."
+    ],
+    "sources": [
+      ["Wikipédia (fr) : FCM 2C", "https://fr.wikipedia.org/wiki/FCM_2C"],
+      ["Panzer-Dokumentationszentrum : FCM 2C", "https://panzer-dokumentationszentrum.ovh/articles/N004-P01-T00-A0004.php"],
+      [
+        "Wikipédia (en) : Char 2C",
+        "https://en.wikipedia.org/wiki/Char_2C"
+      ]
+    ]
+  },
+  "auPut": {
+    "history": [
+      "En 1916, la Russie décide de construire ses propres caisses blindées sur le châssis Austin ; l’usine Poutilov en est chargée, mais la révolution de février 1917 arrête presque tout. Les premières voitures ne sortent qu’en mars 1918.",
+      "On les reconnaît à leurs deux tourelles placées en diagonale, qui réduisent la largeur, et à leur porte supplémentaire à droite. Douze caisses identiques sont montées sur un train semi-chenillé Kégresse.",
+      "L’Armée rouge les emploie pendant la guerre civile et contre la Pologne. La voiture « Ennemi du capital », exposée à Saint-Pétersbourg, passe souvent pour celle d’où Lénine a harangué la foule en avril 1917 : elle n’a pourtant été construite qu’en 1919."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Austin armoured car",
+        "https://en.wikipedia.org/wiki/Austin_armoured_car"
+      ]
+    ]
+  },
+  "au2": {
+    "history": [
+      "En août 1914, la Russie cherche à l’étranger une automitrailleuse protégée par le haut et armée de deux tourelles. Aucune ne convient : Austin en dessine une, dont 48 exemplaires de la 1re série sont commandés le 29 septembre 1914 (version pas encore dans l’encyclopédie).",
+      "La 2e série (mars 1915) passe sur un châssis de camion de 1,5 t, avec une caisse plus courte et mieux blindée ; la Russie ajoute un second poste de conduite à l’arrière. La 3e série (août 1916) revoit l’arrière et supprime les grandes fenêtres.",
+      "Seize voitures non livrées équipent en 1918 le 17e bataillon du Tank Corps, avec des Hotchkiss à la place des mitrailleuses d’origine, et se distinguent à la bataille d’Amiens."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Austin armoured car",
+        "https://en.wikipedia.org/wiki/Austin_armoured_car"
+      ]
+    ]
+  },
+  "min14": {
+    "history": [
+      "Au début de la guerre, le lieutenant Charles Henkart fait blinder deux de ses voitures de tourisme Minerva aux usines Cockerill d’Hoboken. Engagée dès août 1914, la Minerva fait de la Belgique le premier pays à employer des automitrailleuses dans ce conflit ; Minerva en tire vite un modèle standard, construit à une trentaine d’exemplaires.",
+      "L’équipage reste exposé dans la caisse ouverte : Henkart est tué dans une embuscade le 6 septembre 1914. En 1916, le dessin est entièrement revu, caisse fermée et mitrailleuse sous coupole (version pas encore dans l’encyclopédie).",
+      "Une partie des voitures rejoint le corps expéditionnaire belge en Russie."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Minerva armoured car",
+        "https://en.wikipedia.org/wiki/Minerva_armoured_car"
+      ]
+    ]
+  },
+  "lanch": {
+    "history": [
+      "Le prototype est monté en décembre 1914, à Dunkerque, sur une Lanchester Sporting Forty du Royal Naval Air Service ; la tourelle est dessinée par Arthur Nickerson. Le moteur, placé à côté des pieds du pilote, permet un avant mieux incliné que celui de la Rolls-Royce, dont elle reprend l’agencement et presque la tourelle.",
+      "Deuxième automitrailleuse britannique par le nombre, elle est retirée quand l’armée de terre choisit de tout standardiser sur la Rolls-Royce ; une partie est vendue à la Belgique et à la Russie.",
+      "L’escadron du commandant Locker-Lampson l’emmène dans le Caucase, en Perse, en Roumanie et en Galicie : plus de 85 000 km parcourus, bien davantage que tout autre véhicule de la guerre."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Lanchester armoured car",
+        "https://en.wikipedia.org/wiki/Lanchester_armoured_car"
+      ]
+    ]
+  },
+  "rr14": {
+    "history": [
+      "En septembre 1914, le Royal Naval Air Service réquisitionne tous les châssis Rolls-Royce Silver Ghost disponibles. Un comité de l’Amirauté dessine le mois suivant la carrosserie blindée et sa tourelle tournante armée d’une Vickers ; les trois premières voitures sont livrées le 3 décembre 1914, quand la guerre de mouvement sur le front de l’Ouest est déjà terminée.",
+      "Elles servent surtout en Orient et en Afrique. Lawrence d’Arabie, qui en emploie neuf contre les Ottomans, les juge « plus précieuses que des rubis ».",
+      "La voiture est modernisée en 1920 (radiateur mieux blindé, nouvelles roues) puis en 1924 (tourelle à tourelleau). Treize sont cédées à l’État libre d’Irlande, et 76 étaient encore en service au début de la Seconde Guerre mondiale. Les Fordson, remontées sur châssis de camion, ne sont pas encore dans l’encyclopédie.",
+      "Le modèle 1921 « Indian Pattern », dérivé du modèle 1920, a une caisse blindée allongée et une tourelle en dôme à quatre rotules de mitrailleuse. Des voitures de ce type servent dans le sous-continent indien et en Birmanie, et l’une est exposée au musée de la cavalerie d’Ahmednagar."
+    ],
+    "sources": [
+      [
+        "Wikipédia (en) : Rolls-Royce armoured car",
+        "https://en.wikipedia.org/wiki/Rolls-Royce_armoured_car"
+      ]
+    ]
+  },
   "willie": {
     "history": [
       "En juillet 1915, le Landship Committee commande à William Tritton, de la firme Foster de Lincoln, un engin capable de franchir une tranchée de 2,4 m. La construction commence le 11 août, et la « Number 1 Lincoln Machine » fait son premier essai le 9 septembre dans la cour de l’usine.",
@@ -23,6 +175,7 @@
       "Le Mark V arrive au milieu de 1918, puis le V* à caisse allongée. Le Mark VIII « Liberty », projet commun anglo-américain, arrive trop tard pour la guerre."
     ],
     "sources": [
+      ["Wikipédia (en) : Mark IX tank", "https://en.wikipedia.org/wiki/Mark_IX_tank"],
       [
         "Wikipédia (en) : British heavy tanks of World War I",
         "https://en.wikipedia.org/wiki/British_heavy_tanks_of_World_War_I"

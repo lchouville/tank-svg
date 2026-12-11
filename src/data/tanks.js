@@ -1,5 +1,17 @@
 // Catalogue : noms, nations et armement de chaque version.
 export const EXTRA={
+  gar:'1 canon de 76,2 mm modèle 1910 en tourelle arrière (270°) et 3 mitrailleuses Maxim de 7,62 mm.',garN:'1 canon de 76,2 mm modèle 1910 en tourelle arrière (270°) et 3 mitrailleuses Maxim de 7,62 mm.',
+  mk9:'2 mitrailleuses de .303 (modèle non précisé) et 16 meurtrières pour les fantassins.',
+  ford3:'1 mitrailleuse Marlin M1917, puis Browning M1917.',
+  pgAC:'1 canon de 37 mm sur pivot, sous bouclier.',pgAM:'1 mitrailleuse Hotchkiss sur pivot, sous bouclier.',a5p:'3 mitrailleuses de 7,92 mm à déplacer entre dix trappes de tir.',ev4:'3 mitrailleuses de 7,92 mm : en tourelle et aux trappes de la caisse.',lzm:'2 mitrailleuses en tourelle et 1 en rotule à l’arrière.',wam:'1 canon de 37 mm et 1 mitrailleuse, à l’opposé dans la tourelle.',wam15:'1 canon de 37 mm et 1 mitrailleuse en tourelle.',wl50:'1 canon de 37 mm et 1 mitrailleuse, à l’opposé dans la tourelle.',wl80:'1 mitrailleuse de 13,2 mm et 1 de 7,5 mm en tourelle.',wh17:'1 mitrailleuse en tourelle.',gc1:'1 obusier de 6 pouces ou 1 canon de 60 livres embarqué, et 1 mitrailleuse.',gcg:'Engin de relevage : aucune arme embarquée mentionnée.',lz1:'2 mitrailleuses en tourelle et 1 dans une petite tourelle superposée.',
+  c2:'1 canon de 75 mm modèle 1897 et 4 mitrailleuses Hotchkiss.',
+  c2bis:'1 canon court Schneider 155 S de 155 mm en tourelle moulée et 1 mitrailleuse Hotchkiss à l’arrière ; les trois mitrailleuses de caisse sont supprimées.',
+  c2L:'1 canon de 75 mm modèle 1897 et 4 mitrailleuses Hotchkiss.',
+  auPut:'2 mitrailleuses Maxim, tourelles en diagonale.',auKeg:'2 mitrailleuses Maxim, tourelles en diagonale.',
+  au2:'2 mitrailleuses Maxim, une par tourelle.',au3:'2 mitrailleuses Maxim, une par tourelle.',
+  min14:'1 mitrailleuse Hotchkiss modèle 1909 derrière un bouclier.',min37:'1 canon Puteaux de 37 mm derrière un bouclier.',
+  lanch:'1 mitrailleuse Vickers en tourelle.',
+  rr14:'1 mitrailleuse Vickers en tourelle.',rr20:'1 mitrailleuse Vickers en tourelle.',rr20a:'1 mitrailleuse Vickers en tourelle.',rr24:'1 mitrailleuse Vickers en tourelle.',rr21i:'2 mitrailleuses en tourelle en dôme à quatre rotules.',
   ft31:'1 mitrailleuse Reibel MAC 31 de 7,5 mm.',ftProj:'Aucune arme visible sur le profil.',
   t18:'1 canon de 37 mm et 1 mitrailleuse jumelée Fedorov de 6,5 mm.',su18:'1 canon régimentaire de 76,2 mm.',
   willieT:'Tourelle factice et fixe portant une mitrailleuse ; canon Vickers de 2 livres prévu, jamais monté.',
@@ -56,10 +68,50 @@ export const INFO={
   f30:['Char Fiat 3000 B modèle 30',1930,'leger l5/30','Italie'],
   t18:['T-18 (MS-1), modèle 1927',1927,'t18 ms1 ms-1 char léger soviétique mc-1','URSS'],
   su18:['SU-18, canon automoteur sur châssis T-18',1930,'su18 t-18 t18 artillerie soviétique','URSS'],
+  rr14:['Rolls-Royce, modèle 1914 (Admiralty)',1914,'rolls royce silver ghost automitrailleuse armoured car'],
+  rr20:['Rolls-Royce, modèle 1920 Mk I',1920,'rolls royce silver ghost automitrailleuse armoured car'],
+  rr20a:['Rolls-Royce, modèle 1920 Mk IA',1920,'rolls royce silver ghost automitrailleuse armoured car tourelleau'],
+  rr21i:['Rolls-Royce, modèle 1921 Indian Pattern',1921,'rolls royce silver ghost automitrailleuse armoured car indian pattern inde'],
+  rr24:['Rolls-Royce, modèle 1924 Mk I',1924,'rolls royce silver ghost automitrailleuse armoured car tourelleau'],
+  lanch:['Automitrailleuse Lanchester',1914,'lanchester sporting forty armoured car rnas'],
+  min14:['Automitrailleuse Minerva, mitrailleuse Hotchkiss',1914,'minerva armoured car pantserwagen belge','Belgique'],
+  min37:['Automitrailleuse Minerva, canon de 37 mm',1914,'minerva armoured car pantserwagen belge','Belgique'],
+  au2:['Austin 2e série (modèle 1915)',1915,'austin automitrailleuse armoured car'],
+  au3:['Austin 3e série',1916,'austin automitrailleuse armoured car'],
+  auPut:['Austin-Putilov',1916,'austin automitrailleuse armoured car poutilov russkij ostin','Russie'],
+  auKeg:['Austin-Kégresse',1919,'austin automitrailleuse armoured car poutilov kegresse semi-chenillé','Russie'],
+  pgAC:['Auto-canon Peugeot',1914,'peugeot automitrailleuse auto-canon type 146 148 ac','France'],
+  pgAM:['Automitrailleuse Peugeot',1914,'peugeot automitrailleuse type 146 148 am','France'],
+  lzm:['Ansaldo-Lancia 1ZM',1917,'lancia ansaldo 1zm autoblindo automitrailleuse italienne','Italie'],
+  lz1:['Ansaldo-Lancia 1Z',1915,'lancia ansaldo 1z autoblindo automitrailleuse deux tourelles','Italie'],
+  wam:['Automitrailleuse White 1917/1918',1917,'white am tbc automitrailleuse segur lorfeuvre','France'],
+  wam15:['Automitrailleuse White 1915',1915,'white am automitrailleuse segur lorfeuvre','France'],
+  wl50:['White-Laffly AMD 50',1931,'white laffly amd 50 am automitrailleuse','France'],
+  wl80:['Laffly-Vincennes AMD 80',1933,'white laffly vincennes amd 80 am automitrailleuse','France'],
+  wh17:['White modèle 1917 (US Army)',1917,'white m1917 armored car van dorn automitrailleuse','États-Unis'],
+  gc1:['Gun Carrier Mark I',1916,'gun carrier porte-canon artillerie automotrice obusier 60 pounder'],
+  gcg:['Gun Carrier de relevage (grue)',1917,'gun carrier crane salvage dépannage grue'],
+  ev4:['Ehrhardt E-V/4 (1917)',1917,'ehrhardt ev4 e-v/4 strassenpanzerwagen automitrailleuse police','Allemagne'],
+  a5p:['Büssing A5P',1914,'bussing büssing a5p panzerwagen automitrailleuse allemande','Allemagne'],
+  c2:['Char 2C (FCM 2C)',1917,'char 2c fcm lourd rupture','France'],
+  c2bis:['Char 2C bis',1923,'char 2c bis fcm obusier 155 champagne','France'],
+  c2L:['Char 2C Lorraine (surblindé)',1939,'char 2c fcm lorraine normandie surblinde','France'],
+  ford3:['Ford 3 tonnes M1918',1917,'ford m1918 3-ton tankette chenillette','États-Unis'],
+  mk9:['Tank Mark IX, transport de troupes',1917,'ix 9 mk9 pig apc transport infanterie'],
+  gar:['Garford-Putilov, version de l’armée',1914,'garford putilov poutilov automitrailleuse canon','Russie'],
+  garN:['Garford-Putilov, version de la marine',1915,'garford putilov poutilov automitrailleuse canon marine naval','Russie'],
   tsar:['Char Tsar (Lebedenko)',1915,'netopyr roues','Russie']
 };
 // Étiquettes de chaque modèle ; un modèle peut en avoir plusieurs.
 export const TYPES={
+  gar:['Automitrailleuse'],garN:['Automitrailleuse'],
+  mk9:['Transporteur'],  ford3:['Char léger'],
+  pgAC:['Automitrailleuse'],a5p:['Automitrailleuse'],ev4:['Automitrailleuse'],gc1:['Canon automoteur','Transporteur'],gcg:['Transporteur'],wam:['Automitrailleuse'],wam15:['Automitrailleuse'],wl50:['Automitrailleuse'],wl80:['Automitrailleuse'],wh17:['Automitrailleuse'],lzm:['Automitrailleuse'],lz1:['Automitrailleuse'],pgAM:['Automitrailleuse'],c2:['Char super-lourd'],c2bis:['Char super-lourd','Prototype'],c2L:['Char super-lourd'],
+  auPut:['Automitrailleuse'],auKeg:['Automitrailleuse','Semi-chenillé'],
+  au2:['Automitrailleuse'],au3:['Automitrailleuse'],
+  min14:['Automitrailleuse'],min37:['Automitrailleuse'],
+  lanch:['Automitrailleuse'],
+  rr14:['Automitrailleuse'],rr20:['Automitrailleuse'],rr20a:['Automitrailleuse'],rr24:['Automitrailleuse'],rr21i:['Automitrailleuse'],
   willie:['Prototype'],willieT:['Prototype'],mk1:['Char lourd'],mk2:['Char lourd'],mk3:['Char lourd'],mk4:['Char lourd'],mark5:['Char lourd'],mk5s:['Char lourd'],mk8:['Char lourd'],mkD:['Char lourd'],
   ftR:['Char léger'],ftOm:['Char léger'],ftOc:['Char léger'],ftGm:['Char léger'],ftGc:['Char léger'],ft75:['Char léger'],ft75c:['Char léger'],ft31:['Char léger'],ftProj:['Char léger'],t18:['Char léger'],su18:['Canon automoteur','Prototype'],ftTSF:['Char léger','Char radio'],m17m:['Char léger'],m17c:['Char léger'],m17tsf:['Char léger','Char radio'],m17a1:['Char léger'],
   a7:['Char lourd'],a7F:['Char lourd'],a7M:['Char lourd'],a7U:['Char lourd','Prototype'],a7L:['Transporteur'],
@@ -72,22 +124,26 @@ export const FAMILY={
   willieT:'willie',
   mk1:'mk4',mk2:'mk4',mk3:'mk4',mark5:'mk4',mk5s:'mk4',mk8:'mk4',mkD:'mk4',
   ftR:'ftOc',ftOm:'ftOc',ftGm:'ftOc',ftGc:'ftOc',ft75:'ftOc',ft75c:'ftOc',ft31:'ftOc',ftProj:'ftOc',su18:'t18',ftTSF:'ftOc',m17c:'m17m',m17tsf:'m17m',m17a1:'m17m',
-  a7F:'a7',a7M:'a7',a7U:'a7',a7L:'a7',sc2:'sc1',f30:'f21'
+  c2bis:'c2',c2L:'c2',lz1:'lzm',gcg:'gc1',wam15:'wam',wl50:'wam',wl80:'wam',a7F:'a7',a7M:'a7',a7U:'a7',a7L:'a7',sc2:'sc1',f30:'f21',garN:'gar',mk9:'mk4',auKeg:'auPut',au3:'au2',min37:'min14',rr20:'rr14',rr20a:'rr14',rr24:'rr14',rr21i:'rr14',pgAM:'pgAC'
 };
-export const FAMILY_NAMES={willie:'Little Willie',mk4:'Chars Mark',ftOc:'Renault FT',a7:'Sturmpanzerwagen A7V',sc1:'Char Saint-Chamond',f21:'Fiat 3000',m17m:'M1917',t18:'T-18'};
+export const FAMILY_NAMES={gc1:'Gun Carrier Mark I',wam:'White et White-Laffly',lzm:'Ansaldo-Lancia',pgAC:'Peugeot blindée',c2:'Char 2C',gar:'Garford-Putilov',auPut:'Austin-Putilov',au2:'Automitrailleuse Austin',min14:'Automitrailleuse Minerva',rr14:'Rolls-Royce blindée',willie:'Little Willie',mk4:'Chars Mark',ftOc:'Renault FT',a7:'Sturmpanzerwagen A7V',sc1:'Char Saint-Chamond',f21:'Fiat 3000',m17m:'M1917',t18:'T-18'};
 export const single=m=>!['mk1','mk2','mk3','mk4','mark5','mk5s'].includes(m);
 export const slug=v=>single(v.m)?v.m:v.m+(v.male?'-male':'-femelle');
 export const nation=m=>INFO[m][3]?INFO[m][3]:m.startsWith('ft')?'France':m.startsWith('a7')?'Allemagne':'Royaume-Uni';
 // Minuscules sans accents, pour la recherche
 export const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-export const NATION_WORDS={'Royaume-Uni':'royaume-uni britannique anglais','France':'france français','Allemagne':'allemagne allemand','Italie':'italie italien','Russie':'russie russe','URSS':'urss soviétique russe','États-Unis':'états-unis américain usa','Suède':'suède suédois'};
+export const NATION_WORDS={'Royaume-Uni':'royaume-uni britannique anglais','France':'france français','Allemagne':'allemagne allemand','Italie':'italie italien','Russie':'russie russe','URSS':'urss soviétique russe','États-Unis':'états-unis américain usa','Suède':'suède suédois','Belgique':'belgique belge'};
 export const ORDER=Object.keys(NATION_WORDS);
 // Lignée : le FT et les chars qui en dérivent. Chercher le nom de l'un les fait tous ressortir.
-const LINEAGE=['ftOc','m17m','f21','t18'],LINEAGE_NAMES='renault ft ft-17 ft17 m1917 fiat 3000 t-18 t18 ms-1 su-18 su18';
+const LINEAGES=[
+  [['ftOc','m17m','f21','t18'],'renault ft ft-17 ft17 m1917 fiat 3000 t-18 t18 ms-1 su-18 su18'],
+  [['au2','auPut'],'austin putilov kegresse'],
+  [['wam','wh17'],'white laffly']
+];
 const words=t=>plain(t).split(/[^a-z0-9*]+/).filter(Boolean);
 // Les numéros (chiffres ou romains) doivent correspondre exactement, le reste par début de mot
 export const matches=(v,q)=>words(q).every(t=>/^([ivx]+|\d)\*?$/.test(t)?v.words.some(w=>w===t||w===t+'*'):v.words.some(w=>w.startsWith(t)))
-  ||LINEAGE.includes(FAMILY[v.m]||v.m)&&words(q).every(t=>words(LINEAGE_NAMES).some(w=>w.startsWith(t)));
+  ||LINEAGES.some(([ids,names])=>ids.includes(FAMILY[v.m]||v.m)&&words(q).every(t=>words(names).some(w=>w.startsWith(t))));
 export const fullName=(m,male)=>INFO[m][0]+(single(m)?'':male?', mâle':', femelle')+(INFO[m][1]?' ('+INFO[m][1]+')':''); // année 0 = inconnue
 export function armament(m,male){
   if(m==='willie')return 'Non armé.';
